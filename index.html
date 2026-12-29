@@ -13,59 +13,43 @@
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:13px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
-  .app{display:grid;grid-template-columns:1fr 370px;grid-template-rows:1fr auto;height:100vh;height:100dvh}
-  .stage{position:relative;overflow:hidden;background:#10141a;touch-action:none}
+  .app{display:grid;grid-template-columns:1fr 380px;grid-template-rows:1fr auto;height:100vh;height:100dvh}
+  .stage{position:relative;overflow:hidden;background:#dce2e9;touch-action:none}
   canvas#cv{display:block;width:100%;height:100%;cursor:crosshair}
   canvas#cv.dragging{cursor:grabbing}
   canvas#cv.tool-move{cursor:move}
-  canvas#cv.tool-del{cursor:not-allowed}
+  canvas#cv.tool-del{cursor:crosshair}
 
-  .hud-top{position:absolute;top:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+  .hud-top{position:absolute;top:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none;max-width:calc(100% - 56px)}
   .badge{pointer-events:auto;background:rgba(24,26,29,.88);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:12px;font-variant-numeric:tabular-nums}
   .badge strong{color:var(--gold)}
   .badge.ok strong{color:var(--ok)}
   .badge.err strong{color:var(--err)}
+  .badge.info{border-color:var(--blue)}
+  .badge.info strong{color:var(--blue)}
 
   .hud-tools{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:5px}
   .mini-btn{background:rgba(30,32,36,.9);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:5px 8px;font-size:12px;cursor:pointer;font-weight:700}
   .mini-btn:hover{border-color:var(--gold)}
 
-  /* In-game style hexagonal toolbar */
   .hex-bar{position:absolute;left:14px;bottom:14px;display:flex;gap:10px;align-items:center}
   .hex-wrap{position:relative;width:54px;height:48px;cursor:pointer;border:none;background:none;padding:0;transition:transform .08s}
   .hex-wrap:active{transform:scale(.94)}
-  .hex-bg{
-    position:absolute;inset:0;
-    clip-path:polygon(25% 0%,75% 0%,100% 50%,75% 100%,25% 100%,0% 50%);
-    background:var(--gold);display:flex;align-items:center;justify-content:center;
-  }
-  .hex-in{
-    width:calc(100% - 6px);height:calc(100% - 6px);
-    clip-path:polygon(25% 0%,75% 0%,100% 50%,75% 100%,25% 100%,0% 50%);
-    background:#1b1d20;display:flex;align-items:center;justify-content:center;
-    color:#fff;font-size:21px;font-weight:800;
-  }
+  .hex-bg{position:absolute;inset:0;clip-path:polygon(25% 0%,75% 0%,100% 50%,75% 100%,25% 100%,0% 50%);background:var(--gold);display:flex;align-items:center;justify-content:center}
+  .hex-in{width:calc(100% - 6px);height:calc(100% - 6px);clip-path:polygon(25% 0%,75% 0%,100% 50%,75% 100%,25% 100%,0% 50%);background:#1b1d20;display:flex;align-items:center;justify-content:center;color:#fff;font-size:21px;font-weight:800}
   .hex-wrap.active .hex-bg{background:var(--blue)}
   .hex-wrap.active .hex-in{background:#f7fbff;color:#11161d}
-  .hex-key{
-    position:absolute;top:-5px;left:-4px;width:22px;height:22px;border-radius:50%;
-    background:#1b1d20;border:2px solid var(--gold);color:#fff;
-    font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;z-index:2;
-  }
+  .hex-key{position:absolute;top:-5px;left:-4px;width:22px;height:22px;border-radius:50%;background:#1b1d20;border:2px solid var(--gold);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;z-index:2}
   .hex-wrap.active .hex-key{background:#fff;border-color:var(--blue);color:#11161d}
-  .dir-chip{
-    background:rgba(24,26,29,.9);border:1.5px solid var(--gold);border-radius:7px;
-    padding:3px 7px;font-size:11px;font-weight:800;color:var(--gold);letter-spacing:.4px;margin-left:-2px;
-  }
+  .dir-chip{background:rgba(24,26,29,.9);border:1.5px solid var(--gold);border-radius:7px;padding:3px 7px;font-size:11px;font-weight:800;color:var(--gold);letter-spacing:.4px;margin-left:-2px}
 
-  .toast-log{position:absolute;right:10px;bottom:12px;display:flex;flex-direction:column;align-items:flex-end;gap:4px;pointer-events:none;max-width:min(320px,62vw)}
+  .toast-log{position:absolute;right:10px;bottom:12px;display:flex;flex-direction:column;align-items:flex-end;gap:4px;pointer-events:none;max-width:min(340px,62vw)}
   .toast{background:rgba(16,19,24,.92);border:1px solid var(--line);border-left:3px solid var(--ok);padding:5px 9px;border-radius:7px;font-size:11.5px;color:var(--text);animation:fadeToast 4.2s forwards;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
   .toast.temp{border-left-color:var(--warn)}
   .toast.rem{border-left-color:var(--err)}
   .toast.info{border-left-color:var(--cyan)}
   @keyframes fadeToast{0%{opacity:0;transform:translateY(4px)}8%{opacity:1;transform:none}78%{opacity:1}100%{opacity:0;transform:translateY(-2px)}}
 
-  /* Sidebar styled after UMT Shop/Inventory */
   aside{background:var(--panel);border-left:2px solid var(--gold);display:flex;flex-direction:column;min-height:0}
   .tabs{display:flex;background:#1f2124;border-bottom:2px solid var(--gold)}
   .tab{flex:1;background:none;border:none;color:var(--muted);padding:9px 4px;font-size:12px;font-weight:700;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px}
@@ -73,35 +57,25 @@
   .pane{display:none;flex:1;min-height:0;overflow:hidden;flex-direction:column}
   .pane.active{display:flex}
 
-  /* Catalog split: left vertical category rail + scrollable cards */
   .cat-layout{display:grid;grid-template-columns:34px 1fr;flex:1;min-height:0}
-  .cat-rail{background:#232528;border-right:2px solid var(--gold);display:flex;flex-direction:column;overflow:auto;padding:4px 0}
-  .cat-btn{
-    writing-mode:vertical-rl;transform:rotate(180deg);
-    background:none;border:none;border-right:3px solid transparent;
-    color:var(--muted);padding:12px 6px;font-size:11px;font-weight:700;
-    cursor:pointer;letter-spacing:.3px;display:flex;align-items:center;justify-content:center;
-  }
-  .cat-btn.active{color:#fff;border-right-color:var(--blue);background:rgba(57,156,245,.12)}
+  .cat-rail{background:#232528;border-right:2px solid var(--gold);display:flex;flex-direction:column;overflow-y:auto;padding:4px 0}
+  .cat-btn{writing-mode:vertical-rl;transform:rotate(180deg);background:none;border:none;border-right:3px solid transparent;color:var(--muted);padding:10px 5px;font-size:10.5px;font-weight:700;cursor:pointer;letter-spacing:.25px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .cat-btn.active{color:#fff;border-right-color:var(--blue);background:rgba(57,156,245,.14)}
   .cat-scroll{overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:12px}
-  .group-title{text-align:center;font-size:15px;font-weight:700;color:#eceff4;letter-spacing:.3px;margin:2px 0 6px}
-  .card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
-  .card{
-    background:var(--card) var(--hex);border:2px solid var(--gold);border-radius:8px;
-    overflow:hidden;cursor:pointer;display:flex;flex-direction:column;padding:0;text-align:center;color:var(--text);
-    transition:transform .08s,border-color .1s;
-  }
+  .group-title{text-align:center;font-size:14px;font-weight:700;color:#eceff4;letter-spacing:.3px;margin:2px 0 6px}
+  .card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:8px}
+  .card{background:var(--card) var(--hex);border:2px solid var(--cat-col,var(--gold));border-radius:8px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;padding:0;text-align:center;color:var(--text);transition:transform .08s,border-color .1s}
   .card:hover{transform:translateY(-1px)}
   .card.active{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
-  .card-img{height:76px;display:flex;align-items:center;justify-content:center;position:relative;padding:6px}
-  .card-img img{max-width:100%;max-height:100%;object-fit:contain;image-rendering:auto}
-  .card-img canvas{width:54px;height:54px}
-  .card-price{position:absolute;bottom:3px;left:0;right:0;text-align:center;font-size:11px;font-weight:800;color:#35df78;text-shadow:0 1px 2px #000}
-  .card-name{background:#181a1d;border-top:1px solid #35383d;padding:5px 4px;font-size:10.5px;font-weight:700;line-height:1.15;min-height:28px;display:flex;align-items:center;justify-content:center}
+  .card-img{height:76px;display:flex;align-items:center;justify-content:center;position:relative;padding:6px 6px 18px}
+  .card-img img{max-width:100%;max-height:100%;object-fit:contain}
+  .card-size{position:absolute;top:3px;right:4px;font-size:9px;font-weight:800;color:#cfd6e0;background:rgba(15,18,22,.82);padding:1px 4px;border-radius:4px}
+  .card-price{position:absolute;bottom:3px;left:0;right:0;text-align:center;font-size:10.5px;font-weight:800;color:#35df78;text-shadow:0 1px 2px #000}
+  .card-price.medal{color:#ffd426}
+  .card-name{background:#181a1d;border-top:1px solid #35383d;padding:5px 4px;font-size:10px;font-weight:700;line-height:1.15;min-height:28px;display:flex;align-items:center;justify-content:center}
   .card.active .card-name{background:#fff;color:#11161d}
-  .empty-cat{color:var(--muted);font-size:12px;text-align:center;padding:24px 12px;border:1px dashed var(--line);border-radius:8px}
+  .card-fallback{font-size:11px;font-weight:900;opacity:.85;padding:6px 8px;border:1.5px solid currentColor;border-radius:6px}
 
-  /* Other panes */
   .pad{padding:10px;gap:8px;overflow:auto}
   textarea{width:100%;flex:1;min-height:180px;background:#15171a;color:#e0e7f0;border:1px solid var(--line);border-radius:8px;padding:9px;font:12px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;resize:none}
   textarea:focus{outline:none;border-color:var(--gold)}
@@ -115,7 +89,6 @@
   .issue{background:rgba(255,84,72,.12);border:1px solid rgba(255,84,72,.35);border-radius:7px;padding:6px 8px;font-size:11px;color:#ffb4ae}
   .issue.ok{background:rgba(53,223,120,.1);border-color:rgba(53,223,120,.3);color:#9af2bd}
 
-  /* Bottom bar */
   footer{grid-column:1/-1;background:#1e2023;border-top:2px solid var(--gold);padding:7px 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .ctrl{display:flex;align-items:center;gap:6px;font-size:12px;font-variant-numeric:tabular-nums}
   .ctrl input[type=range]{accent-color:var(--gold);cursor:pointer}
@@ -145,7 +118,7 @@
     <div class="hud-top">
       <div class="badge" id="coordBadge">Hover: <strong>—</strong></div>
       <div class="badge ok" id="checkBadge">Checks: <strong>OK</strong></div>
-      <div class="badge" id="moveBadge" style="display:none;border-color:var(--blue)">Moving: <strong id="moveName">—</strong> (Esc cancel)</div>
+      <div class="badge info" id="selBadge" style="display:none">Selected: <strong id="selCount">0</strong> (click target • Esc cancel)</div>
     </div>
 
     <div class="hud-tools">
@@ -155,19 +128,18 @@
       <button class="mini-btn" id="btnCoords" title="Toggle Coords">#</button>
     </div>
 
-    <!-- In-game hexagonal hotkeys -->
     <div class="hex-bar">
       <button class="hex-wrap active" id="toolAdd" title="Add / Place (1)">
         <span class="hex-key">1</span>
         <span class="hex-bg"><span class="hex-in">＋</span></span>
       </button>
-      <button class="hex-wrap" id="toolDel" title="Delete (2)">
+      <button class="hex-wrap" id="toolDel" title="Delete / Drag-select to delete (2)">
         <span class="hex-key">2</span>
         <span class="hex-bg"><span class="hex-in">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9 3h6l1 2h4v2H4V5h4l1-2zm-2 6h2v9H7V9zm4 0h2v9h-2V9zm4 0h2v9h-2V9z"/></svg>
         </span></span>
       </button>
-      <button class="hex-wrap" id="toolMove" title="Move (3)">
+      <button class="hex-wrap" id="toolMove" title="Move / Drag-select group (3)">
         <span class="hex-key">3</span>
         <span class="hex-bg"><span class="hex-in">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.5 4H13v4.5h4.5V8l4 3.5-4 3.5v-2.5H13V17h2.5L12 21l-3.5-4H11v-4.5H6.5V15l-4-3.5 4-3.5v2.5H11V6H8.5L12 2z"/></svg>
@@ -209,10 +181,10 @@
         <label class="pill" style="cursor:pointer">Import<input type="file" id="fileIn" accept=".bp,.txt" hidden></label>
         <button class="pill" id="btnClear">Clear</button>
       </div>
-      <textarea id="bpText" spellcheck="false" placeholder="Paste .bp blueprint data here and click Apply, or place blocks directly on the grid..."></textarea>
+      <textarea id="bpText" spellcheck="false" placeholder="Paste .bp blueprint data here and click Apply, or build directly on the grid..."></textarea>
       <div class="hint">
         Plot: <code>(1,1)</code> SW to <code>(30,30)</code> NE. Negative X counts from right wall (<code>-6</code>→<code>25</code>, <code>-8</code>→<code>23</code>).<br>
-        Loops: <code>@3..99 step 2</code> · Ranges: <code>23,1-5 CN</code> · Blocks: <code>C EU ED SR SL S3 OL OR FR FL G W</code> + <code>N/E/S/W</code>.
+        Loops: <code>@3..99 step 2</code> · Ranges: <code>23,1-5 CN</code> · Pan: <strong>right-drag / middle-drag / Space+drag</strong> (or 2-finger touch).
       </div>
     </section>
 
@@ -222,7 +194,7 @@
     </section>
 
     <section class="pane pad" id="pane-checks">
-      <div class="hint">Collision, overlap &amp; Gate wall checks across all layers:</div>
+      <div class="hint">Collisions, overlaps &amp; Gate wall checks across all layers:</div>
       <div id="issuesBox" class="stat-list"></div>
       <div class="hint" style="margin-top:6px">Materials &amp; estimated cost:</div>
       <div id="countsBox" class="stat-list"></div>
@@ -263,50 +235,141 @@
   const ROT_CW = { N:'E', E:'S', S:'W', W:'N' };
   const OPP = { N:'S', E:'W', S:'N', W:'E' };
 
-  const PALETTE = {
-    housing:'#4e5d7d', top:'#3e4b52', belt:'#1c2026', yellow:'#ffd426',
-    filter:'#35df78', overflowBg:'#7a5b42', overflow:'#e84c22', gate:'#b9c9d6',
-    eu:'#39c8f0', ed:'#ff7847', err:'#ff5448'
+  const CATEGORIES = ['Transport','Building','Metalwork','Stonework','Glasswork','Explosives','Electronics','Jewelcrafting','Multipurpose','Prestige'];
+
+  const CAT_COLOR = {
+    Transport:     '#e8c229',
+    Building:      '#8f99a6',
+    Metalwork:     '#e08b3e',
+    Stonework:     '#94a8b8',
+    Glasswork:     '#63c7f5',
+    Explosives:    '#ef5b4c',
+    Electronics:   '#2bd4c8',
+    Jewelcrafting: '#49d888',
+    Multipurpose:  '#b085f5',
+    Prestige:      '#f5c542'
   };
 
-  // Optional GitHub images: upload PNGs to assets/blocks/<CODE>.png
-  const CATEGORIES = ['Transport','Building','Production','Rebirth','Special'];
-
+  // Exact catalog: Transport sprites from assets/topdown/, machines from assets/blocks/
+  // Multi-layer stepped exceptions: PHS (4x3, L2=2x1 center), PCA (5x5, L3=3x3 center)
   const BLOCKS = {
-    // Transport -> Movement
-    C:  { name:'Conveyor',               cat:'Transport', group:'Movement',  cost:10,  h:1, color:'#ffd426', supportable:false, anchorFace:'bottom', directional:true,  outs:['F'] },
-    EU: { name:'Upwards Elevator',       cat:'Transport', group:'Movement',  cost:50,  h:2, color:'#39c8f0', supportable:false, anchorFace:'bottom', directional:true,  outs:['F'] },
-    ED: { name:'Downwards Elevator',     cat:'Transport', group:'Movement',  cost:50,  h:2, color:'#ff7847', supportable:false, anchorFace:'top',    directional:true,  outs:['F'] },
-    // Transport -> Splitting
-    SR: { name:'Splitter Right',         cat:'Transport', group:'Splitting', cost:50,  h:1, color:'#f0c94d', supportable:false, anchorFace:'bottom', directional:true,  outs:['F','R'], vwalls:['L'] },
-    SL: { name:'Splitter Left',          cat:'Transport', group:'Splitting', cost:50,  h:1, color:'#f0c94d', supportable:false, anchorFace:'bottom', directional:true,  outs:['F','L'], vwalls:['R'] },
-    S3: { name:'Three-Way Splitter',     cat:'Transport', group:'Splitting', cost:50,  h:1, color:'#f0c94d', supportable:false, anchorFace:'bottom', directional:true,  outs:['F','L','R'] },
-    OL: { name:'Overflow Splitter Left', cat:'Transport', group:'Splitting', cost:50,  h:1, color:'#e84c22', supportable:false, anchorFace:'bottom', directional:true,  outs:['F','L'] },
-    OR: { name:'Overflow Splitter Right',cat:'Transport', group:'Splitting', cost:50,  h:1, color:'#e84c22', supportable:false, anchorFace:'bottom', directional:true,  outs:['F','R'] },
-    // Transport -> Filtering
-    FR: { name:'Filter Right',           cat:'Transport', group:'Filtering', cost:250, h:1, color:'#35df78', supportable:false, anchorFace:'bottom', directional:true,  outs:['F','R'], vwalls:['L'] },
-    FL: { name:'Filter Left',            cat:'Transport', group:'Filtering', cost:250, h:1, color:'#35df78', supportable:false, anchorFace:'bottom', directional:true,  outs:['F','L'], vwalls:['R'] },
-    G:  { name:'Gate Belt',              cat:'Transport', group:'Filtering', cost:250, h:1, color:'#b9c9d6', supportable:false, anchorFace:'bottom', directional:true,  outs:['F'], walls:['L','R'] },
-    // Building
-    W:  { name:'Wall (Scaffold)',        cat:'Building',  group:'Blocks',    cost:0,   h:1, color:'#8f99a6', supportable:true,  anchorFace:'bottom', directional:false }
+    // --- Transport & Specials ---
+    C:    { name:'Conveyor',               cat:'Transport',     group:'Movement',  w:1,d:1,h:1, cost:10,      cur:'$', img:'Conveyor.png',              top:'Conveyor.png',              directional:true,  outs:['F'] },
+    EU:   { name:'Upwards Elevator',       cat:'Transport',     group:'Movement',  w:1,d:1,h:2, cost:50,      cur:'$', img:'UpwardsElevator.png',       top:'UpwardsElevator.png',       directional:true,  outs:['F'] },
+    ED:   { name:'Downwards Elevator',     cat:'Transport',     group:'Movement',  w:1,d:1,h:2, cost:50,      cur:'$', img:'DownwardsElevator.png',     top:'DownwardsElevator.png',     directional:true,  outs:['F'], anchorFace:'top' },
+    SR:   { name:'Splitter Right',         cat:'Transport',     group:'Splitting', w:1,d:1,h:1, cost:50,      cur:'$', img:'SplitterRight.png',         top:'SplitterRight.png',         directional:true,  outs:['F','R'] },
+    SL:   { name:'Splitter Left',          cat:'Transport',     group:'Splitting', w:1,d:1,h:1, cost:50,      cur:'$', img:'SplitterLeft.png',          top:'SplitterLeft.png',          directional:true,  outs:['F','L'] },
+    S3:   { name:'Three-Way Splitter',     cat:'Transport',     group:'Splitting', w:1,d:1,h:1, cost:50,      cur:'$', img:'Three-WaySplitter.png',     top:'Three-WaySplitter.png',     directional:true,  outs:['F','L','R'] },
+    OL:   { name:'Overflow Splitter Left', cat:'Transport',     group:'Splitting', w:1,d:1,h:1, cost:50,      cur:'$', img:'OverflowSplitterLeft.png',  top:'OverflowSplitterLeft.png',  directional:true,  outs:['F','L'] },
+    OR:   { name:'Overflow Splitter Right',cat:'Transport',     group:'Splitting', w:1,d:1,h:1, cost:50,      cur:'$', img:'OverflowSplitterRight.png', top:'OverflowSplitterRight.png', directional:true,  outs:['F','R'] },
+    FR:   { name:'Filter Right',           cat:'Transport',     group:'Filtering', w:1,d:1,h:1, cost:250,     cur:'$', img:'FilterRight.png',           top:'FilterRight.png',           directional:true,  outs:['F','R'] },
+    FL:   { name:'Filter Left',            cat:'Transport',     group:'Filtering', w:1,d:1,h:1, cost:250,     cur:'$', img:'FilterLeft.png',            top:'FilterLeft.png',            directional:true,  outs:['F','L'] },
+    G:    { name:'Gate Belt',              cat:'Transport',     group:'Filtering', w:1,d:1,h:1, cost:250,     cur:'$', img:'GateBelt_Closed.png',       top:'GateBelt_Closed.png',       directional:true,  outs:['F'], walls:['L','R'] },
+    SEL:  { name:'Seller',                 cat:'Transport',     group:'Selling',   w:3,d:3,h:1, cost:0,       cur:'$', img:'Seller.png',                directional:false, isPad:true },
+    DSEL: { name:'Double Seller',          cat:'Transport',     group:'Selling',   w:1,d:1,h:1, cost:0,       cur:'$', img:'DoubleSeller.png',          top:'DoubleSeller.png',          directional:false },
+
+    // --- Building ---
+    W:    { name:'Wall (Scaffold)',        cat:'Building',      group:'Blocks',    w:1,d:1,h:1, cost:0,       cur:'$', supportable:true, directional:false },
+
+    // --- Metalwork (14, all H=1) ---
+    OCL:  { name:'Ore Cleaner',            cat:'Metalwork',     group:'Machines',  w:1,d:2,h:1, cost:80,      cur:'$', img:'OreCleaner.png',            directional:true },
+    OSM:  { name:'Ore Smelter',            cat:'Metalwork',     group:'Machines',  w:1,d:3,h:1, cost:380,     cur:'$', img:'Smelter.png',               directional:true },
+    COI:  { name:'Coiler',                 cat:'Metalwork',     group:'Machines',  w:1,d:3,h:1, cost:1750,    cur:'$', img:'Coiler.png',                directional:true },
+    BLT:  { name:'Bolt Machine',           cat:'Metalwork',     group:'Machines',  w:1,d:1,h:1, cost:2800,    cur:'$', img:'BoltMachine.png',           directional:true },
+    PST:  { name:'Plate Stamper',          cat:'Metalwork',     group:'Machines',  w:1,d:3,h:1, cost:3000,    cur:'$', img:'PlateStamper.png',          directional:true },
+    PIP:  { name:'Pipe Maker',             cat:'Metalwork',     group:'Machines',  w:1,d:1,h:1, cost:4000,    cur:'$', img:'PipeMaker.png',             directional:true },
+    MPM:  { name:'Mechanical Parts Maker', cat:'Metalwork',     group:'Machines',  w:1,d:1,h:1, cost:8000,    cur:'$', img:'MechanicalPartsMaker.png',  directional:true },
+    FRM:  { name:'Frame Maker',            cat:'Metalwork',     group:'Machines',  w:2,d:3,h:1, cost:10000,   cur:'$', img:'FrameMaker.png',            directional:true },
+    BFN:  { name:'Blast Furnace',          cat:'Metalwork',     group:'Machines',  w:1,d:3,h:1, cost:25000,   cur:'$', img:'BlastFurnace.png',          directional:true },
+    FLC:  { name:'Filigree Cutter',        cat:'Metalwork',     group:'Machines',  w:1,d:1,h:1, cost:50000,   cur:'$', img:'FiligreeCutter.png',        directional:true },
+    CSM:  { name:'Casing Machine',         cat:'Metalwork',     group:'Machines',  w:3,d:3,h:1, cost:50000,   cur:'$', img:'CasingMachine.png',         directional:true },
+    TMF:  { name:'Tempering Forge',        cat:'Metalwork',     group:'Machines',  w:1,d:1,h:1, cost:50000,   cur:'$', img:'TemperingForge.png',        directional:true },
+    AFN:  { name:'Alloy Furnace',          cat:'Metalwork',     group:'Machines',  w:3,d:2,h:1, cost:100000,  cur:'$', img:'AlloyFurnace.png',          directional:true },
+    ENF:  { name:'Engine Factory',         cat:'Metalwork',     group:'Machines',  w:3,d:3,h:1, cost:1000000, cur:'$', img:'EngineFactory.png',         directional:true },
+
+    // --- Stonework (6) ---
+    CRU:  { name:'Crusher',                cat:'Stonework',     group:'Machines',  w:1,d:1,h:1, cost:1750,    cur:'$', img:'Crusher.png',               directional:true },
+    BRM:  { name:'Brick Mold',             cat:'Stonework',     group:'Machines',  w:1,d:2,h:1, cost:2500,    cur:'$', img:'BrickMold.png',             directional:true },
+    SFT:  { name:'Sifter',                 cat:'Stonework',     group:'Machines',  w:3,d:3,h:2, cost:4000,    cur:'$', img:'Sifter.png',                directional:true },
+    CMM:  { name:'Cement Mixer',           cat:'Stonework',     group:'Machines',  w:2,d:3,h:1, cost:10000,   cur:'$', img:'CementMixer.png',           directional:true },
+    CLM:  { name:'Clay Mixer',             cat:'Stonework',     group:'Machines',  w:3,d:3,h:1, cost:20000,   cur:'$', img:'ClayMixer.png',             directional:true },
+    CFN:  { name:'Ceramic Furnace',        cat:'Stonework',     group:'Machines',  w:4,d:3,h:1, cost:30000,   cur:'$', img:'CeramicFurnace.png',        directional:true },
+
+    // --- Glasswork (2) ---
+    LNC:  { name:'Lens Cutter',            cat:'Glasswork',     group:'Machines',  w:1,d:1,h:1, cost:70000,   cur:'$', img:'LensCutter.png',            directional:true },
+    OPT:  { name:'Optics Machine',         cat:'Glasswork',     group:'Machines',  w:3,d:2,h:1, cost:300000,  cur:'$', img:'OpticsMachine.png',         directional:true },
+
+    // --- Explosives (3) ---
+    BPC:  { name:'Blasting Powder Chamber',cat:'Explosives',    group:'Machines',  w:3,d:3,h:3, cost:19000,   cur:'$', img:'BlastingPowderChamber.png', directional:true },
+    EXM:  { name:'Explosives Maker',       cat:'Explosives',    group:'Machines',  w:3,d:5,h:1, cost:19000,   cur:'$', img:'ExplosivesMaker.png',      directional:true },
+    BPR:  { name:'Blasting Powder Refiner',cat:'Explosives',    group:'Machines',  w:3,d:3,h:2, cost:2500000, cur:'$', img:'BlastingPowderRefiner.png', directional:true },
+
+    // --- Electronics (7) ---
+    ETU:  { name:'Electronic Tuner',       cat:'Electronics',   group:'Machines',  w:1,d:1,h:1, cost:8500,    cur:'$', img:'ElectronicTuner.png',       directional:true },
+    CKM:  { name:'Circuit Maker',          cat:'Electronics',   group:'Machines',  w:3,d:3,h:1, cost:20000,   cur:'$', img:'CircuitMaker.png',          directional:true },
+    MAG:  { name:'Magnetic Machine',       cat:'Electronics',   group:'Machines',  w:3,d:3,h:3, cost:120000,  cur:'$', img:'MagneticMachine.png',       directional:true },
+    SCC:  { name:'Superconductor Constructor',cat:'Electronics',group:'Machines',  w:1,d:3,h:1, cost:1000000, cur:'$', img:'SuperconductorConstructor.png', directional:true },
+    TBF:  { name:'Tablet Factory',         cat:'Electronics',   group:'Machines',  w:3,d:4,h:1, cost:2500000, cur:'$', img:'TabletFactory.png',         directional:true },
+    LSR:  { name:'Laser Maker',            cat:'Electronics',   group:'Machines',  w:3,d:5,h:1, cost:3500000, cur:'$', img:'LaserMaker.png',            directional:true },
+    PCA:  { name:'Power Core Assembler',   cat:'Electronics',   group:'Machines',  w:5,d:5,h:3, cost:4500000, cur:'$', img:'PowerCoreAssembler.png',    directional:true, steps:{2:{w:3,d:3}} },
+
+    // --- Jewelcrafting (6) ---
+    PRO:  { name:'Prospector (Topaz+)',    cat:'Jewelcrafting', group:'Machines',  w:1,d:1,h:1, cost:2000,    cur:'$', img:'TopazProspector.png',       directional:true },
+    RNG:  { name:'Ring Maker',             cat:'Jewelcrafting', group:'Machines',  w:3,d:2,h:1, cost:15000,   cur:'$', img:'RingMaker.png',             directional:true },
+    GMC:  { name:'Gem Cutter',             cat:'Jewelcrafting', group:'Machines',  w:1,d:1,h:1, cost:20000,   cur:'$', img:'GemCutter.png',             directional:true },
+    PGC:  { name:'Prismatic Gem Crucible', cat:'Jewelcrafting', group:'Machines',  w:4,d:3,h:1, cost:100000,  cur:'$', img:'PrismaticGemCrucible.png',  directional:true },
+    GLD:  { name:'Gilder',                 cat:'Jewelcrafting', group:'Machines',  w:3,d:2,h:1, cost:500000,  cur:'$', img:'Gilder.png',                directional:true },
+    AMU:  { name:'Amulet Maker',           cat:'Jewelcrafting', group:'Machines',  w:5,d:3,h:1, cost:2000000, cur:'$', img:'AmuletMaker.png',           directional:true },
+
+    // --- Multipurpose (3) ---
+    POL:  { name:'Polisher',               cat:'Multipurpose',  group:'Machines',  w:1,d:2,h:1, cost:250,     cur:'$', img:'Polisher.png',              directional:true },
+    KLN:  { name:'Kiln',                   cat:'Multipurpose',  group:'Machines',  w:1,d:3,h:1, cost:4750,    cur:'$', img:'Kiln.png',                  directional:true },
+    QAM:  { name:'Quality Assurance Machine',cat:'Multipurpose',group:'Machines',  w:1,d:1,h:1, cost:2000000, cur:'$', img:'QualityAssuranceMachine.png', directional:true },
+
+    // --- Prestige (6) ---
+    NSF:  { name:'Nano Sifter',            cat:'Prestige',      group:'Machines',  w:3,d:3,h:2, cost:0,       cur:'M', img:'NanoSifter.png',            directional:true },
+    OUP:  { name:'Ore Upgrader',           cat:'Prestige',      group:'Machines',  w:3,d:3,h:1, cost:3,       cur:'M', img:'OreUpgrader.png',           directional:true },
+    PHS:  { name:'Philosophers Stone',     cat:'Prestige',      group:'Machines',  w:4,d:3,h:2, cost:3,       cur:'M', img:'PhilosophersStone.png',     directional:true, steps:{1:{w:2,d:1}} },
+    BTG:  { name:'Bar To Gem Transmuter',  cat:'Prestige',      group:'Machines',  w:3,d:3,h:1, cost:4,       cur:'M', img:'BarToGemTransmuter.png',    directional:true },
+    GTB:  { name:'Gem To Bar Transmuter',  cat:'Prestige',      group:'Machines',  w:3,d:3,h:1, cost:4,       cur:'M', img:'GemToBarTransmuter.png',    directional:true },
+    DUP:  { name:'Duplicator',             cat:'Prestige',      group:'Machines',  w:5,d:5,h:1, cost:8,       cur:'M', img:'Duplicator.png',            directional:true }
   };
 
-  // State (starts completely empty!)
+  // Image cache (seamless floor + topdown sprites + miraheze machine PNGs)
+  const imgCache = new Map();
+  let floorPatternImg = null;
+  function loadImg(src) {
+    if (imgCache.has(src)) return imgCache.get(src);
+    const entry = { img: new Image(), ok: false, failed: false };
+    entry.img.onload = () => { entry.ok = true; draw(); };
+    entry.img.onerror = () => { entry.failed = true; };
+    entry.img.src = src;
+    imgCache.set(src, entry);
+    return entry;
+  }
+  floorPatternImg = loadImg('assets/floor.png');
+
+  // State (starts completely empty)
   let placements = [];
-  let cellMap = new Map();
+  let cellMap = new Map();      // "x,y,z" -> [{p, dz}]
   let issues = [];
   let maxZ = 100;
   let curLayer = 1;
   let fogDepth = 3;
-  let tool = 'add';      // 'add' (1) | 'del' (2) | 'move' (3)
+  let tool = 'add';             // 'add' | 'del' | 'move'
   let activeCat = 'Transport';
   let selType = 'C';
   let selDir = 'N';
   let showCoords = true;
   let hover = null;
-  let movingBlock = null;
 
-  // Step sequencer state
+  // Selection / Group Move & Marquee
+  let selectedIds = new Set();  // Set of placement IDs currently picked up for Move
+  let moveOrigin = null;        // [anchorX, anchorY, anchorZ]
+  let marquee = null;           // {x0,y0,x1,y1} in screen coords
+  let spaceDown = false;
+
+  // Step sequencer
   let stepMode = false, stepPlaying = false, stepTimer = null;
   let steps = [], stepIdx = 0, stepScope = 'all';
   let simMap = new Map(), simTemps = new Set(), activeFlash = null;
@@ -317,6 +380,7 @@
 
   const $ = id => document.getElementById(id);
   const key = (x,y,z) => `${x},${y},${z}`;
+  const normX = v => v < 0 ? (GRID + 1 + v) : v;
   const relDir = (facing, rel) => {
     const i = DIRS.indexOf(facing);
     if (rel === 'F') return facing;
@@ -325,7 +389,37 @@
     if (rel === 'L') return DIRS[(i+3)%4];
     return facing;
   };
-  const normX = v => v < 0 ? (GRID + 1 + v) : v;
+  const rotSize = (w, d, dir) => (dir === 'E' || dir === 'W') ? [d, w] : [w, d];
+
+  // Return exact footprint box {x0,y0,rw,rd} for placement p at relative height dz
+  function getLayerBox(p, dz) {
+    const b = BLOCKS[p.type];
+    const [baseW, baseD] = rotSize(b.w, b.d, p.dir);
+    if (b.steps && b.steps[dz]) {
+      const [sw, sd] = rotSize(b.steps[dz].w, b.steps[dz].d, p.dir);
+      return {
+        x0: p.x + Math.floor((baseW - sw) / 2),
+        y0: p.y + Math.floor((baseD - sd) / 2),
+        rw: sw,
+        rd: sd
+      };
+    }
+    return { x0: p.x, y0: p.y, rw: baseW, rd: baseD };
+  }
+
+  function getOccupiedCells(p) {
+    const b = BLOCKS[p.type];
+    const out = [];
+    for (let dz = 0; dz < b.h; dz++) {
+      const box = getLayerBox(p, dz);
+      for (let x = box.x0; x < box.x0 + box.rw; x++) {
+        for (let y = box.y0; y < box.y0 + box.rd; y++) {
+          out.push({ x, y, z: p.z + dz, dz });
+        }
+      }
+    }
+    return out;
+  }
 
   function toast(msg, kind='') {
     const el = document.createElement('div');
@@ -337,31 +431,48 @@
     setTimeout(() => el.remove(), 4300);
   }
 
-  // Tool & rotation
+  function updateSelBadge() {
+    if (selectedIds.size > 0) {
+      $('selBadge').style.display = 'inline-flex';
+      $('selCount').textContent = selectedIds.size;
+    } else {
+      $('selBadge').style.display = 'none';
+    }
+  }
+
   function setTool(t) {
-    if (t !== 'move') cancelMove(false);
+    if (t !== 'move') cancelSelection(false);
+    marquee = null;
     tool = t;
     $('toolAdd').classList.toggle('active', t==='add');
     $('toolDel').classList.toggle('active', t==='del');
     $('toolMove').classList.toggle('active', t==='move');
     cv.classList.toggle('tool-move', t==='move');
     cv.classList.toggle('tool-del', t==='del');
-  }
-  function rotateDir() {
-    selDir = ROT_CW[selDir];
-    if (movingBlock) movingBlock.dir = selDir;
-    $('dirLbl').textContent = DIR_SYM[selDir];
-    draw();
-  }
-  function cancelMove(showToast=true) {
-    if (!movingBlock) return;
-    movingBlock = null;
-    $('moveBadge').style.display = 'none';
-    if (showToast) toast('Move canceled', 'info');
     draw();
   }
 
-  // Parser & Serializer
+  function rotateDir() {
+    selDir = ROT_CW[selDir];
+    if (selectedIds.size === 1) {
+      const id = [...selectedIds][0];
+      const p = placements.find(q => q.id === id);
+      if (p && BLOCKS[p.type].directional) p.dir = selDir;
+    }
+    $('dirLbl').textContent = DIR_SYM[selDir];
+    draw();
+  }
+
+  function cancelSelection(showToast=true) {
+    if (selectedIds.size === 0) return;
+    selectedIds.clear();
+    moveOrigin = null;
+    updateSelBadge();
+    if (showToast) toast('Selection canceled', 'info');
+    draw();
+  }
+
+  // Parser / Serializer (.bp)
   function parseRange(str, isX) {
     const m = str.match(/^(-?\d+)(?:-(-?\d+))?$/);
     if (!m) return [];
@@ -448,43 +559,47 @@
     cellMap = new Map();
     issues = [];
     const counts = {};
-    let totalCost = 0;
-
-    const addCell = (x,y,z,p,part) => {
-      const k = key(x,y,z);
-      if (!cellMap.has(k)) cellMap.set(k, []);
-      cellMap.get(k).push({ p, part });
-    };
+    let totalCash = 0, totalMedals = 0;
 
     for (const p of placements) {
       const b = BLOCKS[p.type];
       counts[p.type] = (counts[p.type]||0) + 1;
-      totalCost += (b.cost || 0);
-      if (p.x < 1 || p.x > GRID || p.y < 1 || p.y > GRID) issues.push(`Out of bounds: ${b.name} at (${p.x},${p.y},L${p.z})`);
-      if (p.z < 1 || p.z + b.h - 1 > maxZ) issues.push(`Height out of bounds: ${b.name} at (${p.x},${p.y},L${p.z})`);
-      addCell(p.x, p.y, p.z, p, 'base');
-      if (b.h === 2) addCell(p.x, p.y, p.z+1, p, 'top');
+      if (b.cur === 'M') totalMedals += (b.cost || 0);
+      else totalCash += (b.cost || 0);
+
+      for (const c of getOccupiedCells(p)) {
+        if (c.x < 1 || c.x > GRID || c.y < 1 || c.y > GRID) {
+          issues.push(`Out of bounds: ${b.name} (${c.x},${c.y},L${c.z})`);
+        }
+        if (c.z < 1 || c.z > maxZ) {
+          issues.push(`Height out of bounds: ${b.name} (${c.x},${c.y},L${c.z})`);
+        }
+        const k = key(c.x, c.y, c.z);
+        if (!cellMap.has(k)) cellMap.set(k, []);
+        cellMap.get(k).push({ p, dz: c.dz });
+      }
     }
 
     for (const [k, arr] of cellMap.entries()) {
       if (arr.length > 1) {
         const [x,y,z] = k.split(',');
-        issues.push(`Overlap at (${x},${y},L${z}): ${arr.map(a=>a.p.type+'@L'+a.p.z).join(' & ')}`);
+        issues.push(`Overlap at (${x},${y},L${z}): ${arr.map(a=>BLOCKS[a.p.type].name).join(' & ')}`);
       }
     }
 
+    // Gate Belt real wall check for 1x1 transport outputs
     for (const p of placements) {
       const b = BLOCKS[p.type];
-      if (!b.directional) continue;
-      for (const rel of (b.outs || [])) {
+      if (!b.directional || !b.outs) continue;
+      for (const rel of b.outs) {
         const d = relDir(p.dir, rel);
         const [dx,dy] = DVEC[d];
-        const oz = (p.type === 'EU') ? p.z+1 : p.z;
+        const oz = (p.type === 'EU') ? p.z + 1 : p.z;
         const arr = cellMap.get(key(p.x+dx, p.y+dy, oz));
         if (!arr) continue;
         for (const t of arr) {
           if (t.p.type === 'G' && OPP[d] !== OPP[t.p.dir]) {
-            issues.push(`Blocked by Gate wall: ${p.type} (${p.x},${p.y},L${oz}) → G (${t.p.x},${t.p.y},L${oz})`);
+            issues.push(`Blocked by Gate wall: ${b.name} (${p.x},${p.y},L${oz}) → Gate Belt (${t.p.x},${t.p.y},L${oz})`);
           }
         }
       }
@@ -500,51 +615,71 @@
     }
 
     $('issuesBox').innerHTML = issues.length === 0
-      ? `<div class="issue ok">✓ No overlaps or Gate wall conflicts.</div>`
-      : issues.slice(0,40).map(s=>`<div class="issue">⚠ ${s}</div>`).join('');
+      ? `<div class="issue ok">✓ No overlaps, bounds errors, or Gate wall conflicts.</div>`
+      : issues.slice(0,40).map(s=>`<div class="issue">⚠ ${s}</div>`).join('') + (issues.length>40?`<div class="hint">…+${issues.length-40} more</div>`:'');
 
     const rows = Object.entries(counts).sort((a,b)=>b[1]-a[1])
       .map(([t,n])=>`<div class="stat"><span>${BLOCKS[t].name}</span><strong>${n}</strong></div>`);
-    if (rows.length) rows.push(`<div class="stat" style="border:1px solid var(--gold)"><span>Estimated Total</span><strong style="color:var(--ok)">$${totalCost.toLocaleString()}</strong></div>`);
+    if (totalCash > 0) rows.push(`<div class="stat" style="border:1px solid var(--ok)"><span>Total Credits</span><strong style="color:var(--ok)">$${totalCash.toLocaleString()}</strong></div>`);
+    if (totalMedals > 0) rows.push(`<div class="stat" style="border:1px solid var(--gold)"><span>Total Medals</span><strong style="color:var(--gold)">${totalMedals} Medals</strong></div>`);
     $('countsBox').innerHTML = rows.length ? rows.join('') : `<div class="hint">No blocks placed yet.</div>`;
 
     $('layerSlider').max = maxZ;
     if (curLayer > maxZ) setLayer(maxZ);
   }
 
-  // Step sequencer
+  // Step-by-step scaffolding solver
   function buildSteps() {
     const scopeList = stepScope === 'layer'
-      ? placements.filter(p => p.z === curLayer || p.z + BLOCKS[p.type].h - 1 === curLayer)
+      ? placements.filter(p => curLayer >= p.z && curLayer < p.z + BLOCKS[p.type].h)
       : placements.slice();
     scopeList.sort((a,b)=>a.z-b.z || a.y-b.y || a.x-b.x);
+
     const out = [], placedCells = new Set(), tempCells = new Set();
     const isOcc = (x,y,z) => placedCells.has(key(x,y,z)) || tempCells.has(key(x,y,z));
+    const isMulti = b => (b.w * b.d) > 1;
+
+    const getAnchorCells = p => {
+      const b = BLOCKS[p.type];
+      const [rw, rd] = rotSize(b.w, b.d, p.dir);
+      const ax0 = p.x + Math.floor((rw - 1) / 2);
+      const ax1 = p.x + Math.floor(rw / 2);
+      const ay0 = p.y + Math.floor((rd - 1) / 2);
+      const ay1 = p.y + Math.floor(rd / 2);
+      const az = b.anchorFace === 'top' ? p.z + b.h - 1 : p.z;
+      const list = [];
+      for (let x = ax0; x <= ax1; x++) for (let y = ay0; y <= ay1; y++) list.push([x, y, az]);
+      return list;
+    };
+
     const hasSupport = p => {
       const b = BLOCKS[p.type];
-      const az = b.anchorFace === 'top' ? p.z + b.h - 1 : p.z;
+      const anchors = getAnchorCells(p);
+      if (isMulti(b)) {
+        // Multi-tile machines need ground z=1 or solid support directly UNDER anchor tile(s)
+        return anchors.every(([x,y,az]) => az === 1 || isOcc(x, y, az - 1));
+      }
+      const [ax, ay, az] = anchors[0];
       if (az === 1) return true;
       for (const [dx,dy,dz] of [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,-1],[0,0,1]]) {
-        if (isOcc(p.x+dx, p.y+dy, az+dz)) return true;
+        if (isOcc(ax+dx, ay+dy, az+dz)) return true;
       }
       return false;
     };
+
     const remaining = new Set(scopeList.map(p=>p.id));
     const byId = new Map(scopeList.map(p=>[p.id,p]));
-    const mark = p => {
-      placedCells.add(key(p.x,p.y,p.z));
-      if (BLOCKS[p.type].h === 2) placedCells.add(key(p.x,p.y,p.z+1));
-    };
+    const mark = p => { for (const c of getOccupiedCells(p)) placedCells.add(key(c.x, c.y, c.z)); };
 
     while (remaining.size > 0) {
       let prog = false;
       for (const id of [...remaining]) {
         const p = byId.get(id);
-        for (const z of (BLOCKS[p.type].h === 2 ? [p.z, p.z+1] : [p.z])) {
-          const tk = key(p.x,p.y,z);
+        for (const c of getOccupiedCells(p)) {
+          const tk = key(c.x, c.y, c.z);
           if (tempCells.has(tk)) {
             tempCells.delete(tk);
-            out.push({ kind:'rem', x:p.x, y:p.y, z, msg:`Remove Temp Wall at (${p.x}, ${p.y}, L${z})` });
+            out.push({ kind:'rem', x:c.x, y:c.y, z:c.z, msg:`Remove Temp Wall at (${c.x}, ${c.y}, L${c.z})` });
           }
         }
         if (hasSupport(p)) {
@@ -554,21 +689,28 @@
       }
       if (!prog) {
         const id = remaining.values().next().value, p = byId.get(id), b = BLOCKS[p.type];
-        const az = b.anchorFace === 'top' ? p.z + b.h - 1 : p.z;
-        const sy = Math.max(1, p.y - 1);
-        for (let z=1; z<=az; z++) {
-          if (!isOcc(p.x, sy, z)) {
-            tempCells.add(key(p.x, sy, z));
-            out.push({ kind:'temp', x:p.x, y:sy, z, msg:`Place Temp Wall at (${p.x}, ${sy}, L${z})` });
+        const anchors = getAnchorCells(p);
+        const created = [];
+        for (const [ax, ay, az] of anchors) {
+          const sx = isMulti(b) ? ax : ax;
+          const sy = isMulti(b) ? ay : Math.max(1, ay - 1);
+          const topZ = isMulti(b) ? az - 1 : az;
+          for (let z = 1; z <= topZ; z++) {
+            if (!isOcc(sx, sy, z)) {
+              tempCells.add(key(sx, sy, z));
+              created.push([sx, sy, z]);
+              out.push({ kind:'temp', x:sx, y:sy, z, msg:`Place Temp Wall at (${sx}, ${sy}, L${z})` });
+            }
           }
         }
         out.push({ kind:'place', p, msg:`Placed ${b.name}${b.directional?' facing '+DIR_NAME[p.dir]:''} at (${p.x}, ${p.y}, L${p.z})` });
         mark(p); remaining.delete(id);
-        for (let z=az; z>=1; z--) {
-          const tk = key(p.x, sy, z);
+        for (let i = created.length - 1; i >= 0; i--) {
+          const [sx, sy, z] = created[i];
+          const tk = key(sx, sy, z);
           if (tempCells.has(tk)) {
             tempCells.delete(tk);
-            out.push({ kind:'rem', x:p.x, y:sy, z, msg:`Remove Temp Wall at (${p.x}, ${sy}, L${z})` });
+            out.push({ kind:'rem', x:sx, y:sy, z, msg:`Remove Temp Wall at (${sx}, ${sy}, L${z})` });
           }
         }
       }
@@ -578,20 +720,22 @@
 
   function applyStep(idx) {
     simMap = new Map(); simTemps = new Set(); activeFlash = null;
-    for (let i=0; i<idx; i++) {
+    for (let i = 0; i < idx; i++) {
       const s = steps[i];
       if (s.kind === 'place') {
-        const p = s.p;
-        const add = (z,part) => { const k=key(p.x,p.y,z); if(!simMap.has(k))simMap.set(k,[]); simMap.get(k).push({p,part}); };
-        add(p.z,'base'); if (BLOCKS[p.type].h===2) add(p.z+1,'top');
-      } else if (s.kind === 'temp') simTemps.add(key(s.x,s.y,s.z));
-      else if (s.kind === 'rem') simTemps.delete(key(s.x,s.y,s.z));
+        for (const c of getOccupiedCells(s.p)) {
+          const k = key(c.x, c.y, c.z);
+          if (!simMap.has(k)) simMap.set(k, []);
+          simMap.get(k).push({ p: s.p, dz: c.dz });
+        }
+      } else if (s.kind === 'temp') simTemps.add(key(s.x, s.y, s.z));
+      else if (s.kind === 'rem') simTemps.delete(key(s.x, s.y, s.z));
     }
     if (idx > 0 && idx <= steps.length) {
       const s = steps[idx-1];
       const z = s.kind==='place'?s.p.z:s.z, x = s.kind==='place'?s.p.x:s.x, y = s.kind==='place'?s.p.y:s.y;
       setLayer(z, false);
-      activeFlash = { x, y, z, kind:s.kind };
+      activeFlash = { x, y, z, kind: s.kind };
       toast(s.msg, s.kind==='temp'?'temp':s.kind==='rem'?'rem':'');
     }
     $('stepProgress').textContent = steps.length ? `${idx}/${steps.length}` : '';
@@ -611,100 +755,7 @@
   function stopPlay() { stepPlaying=false; clearInterval(stepTimer); stepTimer=null; $('btnPlay').textContent='▶ Play'; }
   function resetSteps() { stopPlay(); stepMode=false; steps=[]; stepIdx=0; activeFlash=null; $('stepProgress').textContent=''; draw(); }
 
-  // Drawing helpers
-  function drawArrowOn(c, x, y, size, dir, color, filled=true) {
-    c.save(); c.translate(x,y);
-    c.rotate({N:0,E:Math.PI/2,S:Math.PI,W:-Math.PI/2}[dir]);
-    c.beginPath();
-    if (filled) {
-      c.moveTo(0,-size*0.58); c.lineTo(size*0.46,size*0.26); c.lineTo(0,size*0.02); c.lineTo(-size*0.46,size*0.26); c.closePath();
-      c.fillStyle=color; c.fill();
-    } else {
-      c.moveTo(-size*0.42,size*0.18); c.lineTo(0,-size*0.28); c.lineTo(size*0.42,size*0.18);
-      c.strokeStyle=color; c.lineWidth=Math.max(1.5,size*0.2); c.lineCap='round'; c.lineJoin='round'; c.stroke();
-    }
-    c.restore();
-  }
-
-  function drawBlockOn(c, px, py, s, p, part='base', alpha=1) {
-    const b = BLOCKS[p.type];
-    c.save(); c.globalAlpha = alpha;
-    const pad = Math.max(1, s*0.05), bx = px+pad, by = py+pad, bs = s-pad*2;
-    const cx = px+s/2, cy = py+s/2;
-
-    if (p.type === 'W') {
-      c.fillStyle='#7e8997'; c.fillRect(bx,by,bs,bs);
-      c.strokeStyle='#aeb7c4'; c.lineWidth=Math.max(1,s*0.06);
-      c.strokeRect(bx+bs*0.12,by+bs*0.12,bs*0.76,bs*0.76);
-      c.restore(); return;
-    }
-    if (p.type === 'C' || p.type === 'G') {
-      c.fillStyle=PALETTE.belt; c.fillRect(bx,by,bs,bs);
-      c.save(); c.translate(cx,cy); c.rotate({N:0,E:Math.PI/2,S:Math.PI,W:-Math.PI/2}[p.dir]);
-      if (p.type === 'C') {
-        c.fillStyle=PALETTE.yellow;
-        c.fillRect(-bs/2,-bs/2,bs*0.12,bs); c.fillRect(bs/2-bs*0.12,-bs/2,bs*0.12,bs);
-        drawArrowOn(c,0,-bs*0.18,bs*0.34,'N',PALETTE.yellow);
-        drawArrowOn(c,0,bs*0.2,bs*0.34,'N',PALETTE.yellow);
-      } else {
-        c.fillStyle=PALETTE.housing;
-        c.fillRect(-bs/2,-bs/2,bs*0.18,bs); c.fillRect(bs/2-bs*0.18,-bs/2,bs*0.18,bs);
-        drawArrowOn(c,0,bs*0.12,bs*0.36,'N',PALETTE.yellow);
-        c.fillStyle=PALETTE.gate; c.fillRect(-bs*0.34,-bs*0.42,bs*0.68,bs*0.14);
-        c.fillStyle=PALETTE.yellow; c.beginPath(); c.arc(-bs*0.42,bs*0.12,bs*0.09,0,Math.PI*2); c.fill();
-      }
-      c.restore();
-      c.strokeStyle='#39424f'; c.lineWidth=1; c.strokeRect(bx,by,bs,bs);
-      c.restore(); return;
-    }
-    if (p.type === 'EU' || p.type === 'ED') {
-      const accent = p.type==='EU'?PALETTE.eu:PALETTE.ed;
-      c.fillStyle = part==='top'?'#364256':PALETTE.housing;
-      c.fillRect(bx,by,bs,bs);
-      c.strokeStyle = part==='base'?PALETTE.yellow:accent;
-      c.lineWidth=Math.max(1.2,s*0.07); c.strokeRect(bx+0.5,by+0.5,bs-1,bs-1);
-      const isExit = (p.type==='EU'&&part==='top')||(p.type==='ED'&&part==='base');
-      if (isExit) {
-        const [dx,dy] = DVEC[p.dir];
-        drawArrowOn(c,cx+dx*bs*0.26,cy-dy*bs*0.26,bs*0.28,p.dir,PALETTE.yellow);
-      }
-      if (s>=18) {
-        c.fillStyle=accent; c.font=`900 ${Math.round(bs*0.46)}px system-ui,sans-serif`;
-        c.textAlign='center'; c.textBaseline='middle';
-        c.fillText(p.type==='EU'?'↑':'↓', cx, cy+(isExit?bs*0.08:0));
-      }
-      c.restore(); return;
-    }
-
-    const isOvf = p.type==='OL'||p.type==='OR', isFlt = p.type==='FL'||p.type==='FR';
-    c.fillStyle = isOvf?PALETTE.overflowBg:PALETTE.top;
-    c.fillRect(bx,by,bs,bs);
-    c.strokeStyle = PALETTE.housing; c.lineWidth=Math.max(1.5,s*0.08); c.strokeRect(bx,by,bs,bs);
-    if (b.vwalls) {
-      c.save(); c.translate(cx,cy); c.rotate({N:0,E:Math.PI/2,S:Math.PI,W:-Math.PI/2}[p.dir]);
-      c.fillStyle='#6f82a8';
-      for (const w of b.vwalls) {
-        if (w==='R') c.fillRect(bs/2-bs*0.14,-bs/2,bs*0.14,bs);
-        if (w==='L') c.fillRect(-bs/2,-bs/2,bs*0.14,bs);
-      }
-      c.restore();
-    }
-    drawArrowOn(c,cx-DVEC[p.dir][0]*bs*0.28,cy+DVEC[p.dir][1]*bs*0.28,bs*0.24,p.dir,PALETTE.yellow,false);
-    for (const rel of (b.outs||[])) {
-      const d = relDir(p.dir, rel);
-      const col = (isOvf&&rel!=='F')?PALETTE.overflow:(isFlt&&rel!=='F')?PALETTE.filter:PALETTE.yellow;
-      drawArrowOn(c,cx+DVEC[d][0]*bs*0.28,cy-DVEC[d][1]*bs*0.28,bs*0.28,d,col,false);
-    }
-    if (s>=26 && (isOvf||isFlt)) {
-      c.fillStyle = isOvf?PALETTE.overflow:PALETTE.filter;
-      c.font=`800 ${Math.max(8,Math.round(bs*0.19))}px system-ui,sans-serif`;
-      c.textAlign='center'; c.textBaseline='middle';
-      c.fillText(isOvf?'OVF':'FLT', cx, cy);
-    }
-    c.restore();
-  }
-
-  // Build UMT-style Catalog sidebar
+  // Catalog sidebar
   function renderCatalog() {
     const rail = $('catRail');
     rail.innerHTML = '';
@@ -712,6 +763,7 @@
       const btn = document.createElement('button');
       btn.className = 'cat-btn' + (cat===activeCat?' active':'');
       btn.textContent = cat;
+      btn.style.setProperty('--blue', CAT_COLOR[cat]);
       btn.onclick = () => { activeCat = cat; renderCatalog(); };
       rail.appendChild(btn);
     }
@@ -719,11 +771,6 @@
     const scroll = $('catScroll');
     scroll.innerHTML = '';
     const entries = Object.entries(BLOCKS).filter(([,b]) => b.cat === activeCat);
-    if (!entries.length) {
-      scroll.innerHTML = `<div class="empty-cat">No <strong>${activeCat}</strong> items added yet.<br>Drop them into <code>BLOCKS</code> when ready.</div>`;
-      return;
-    }
-
     const groups = new Map();
     for (const [code, b] of entries) {
       if (!groups.has(b.group)) groups.set(b.group, []);
@@ -742,26 +789,40 @@
       for (const [code, b] of items) {
         const card = document.createElement('button');
         card.className = 'card' + (code===selType?' active':'');
+        card.style.setProperty('--cat-col', CAT_COLOR[b.cat]);
+
         const imgBox = document.createElement('div');
         imgBox.className = 'card-img';
+        if (b.img) {
+          const img = document.createElement('img');
+          img.src = `assets/blocks/${b.img}`;
+          img.alt = b.name;
+          img.onerror = () => {
+            img.remove();
+            const fb = document.createElement('div');
+            fb.className = 'card-fallback';
+            fb.style.color = CAT_COLOR[b.cat];
+            fb.textContent = code;
+            imgBox.prepend(fb);
+          };
+          imgBox.appendChild(img);
+        } else {
+          const fb = document.createElement('div');
+          fb.className = 'card-fallback';
+          fb.style.color = CAT_COLOR[b.cat];
+          fb.textContent = code;
+          imgBox.appendChild(fb);
+        }
 
-        // Try Miraheze render from assets/blocks/<CODE>.png, fallback to drawn preview
-        const img = document.createElement('img');
-        img.src = `assets/blocks/${code}.png`;
-        img.alt = b.name;
-        img.onerror = () => {
-          img.remove();
-          const mc = document.createElement('canvas');
-          mc.width = 96; mc.height = 96;
-          drawBlockOn(mc.getContext('2d'), 6, 6, 84, { type:code, dir:'N' }, 'base', 1);
-          imgBox.prepend(mc);
-        };
-        imgBox.appendChild(img);
+        const sz = document.createElement('div');
+        sz.className = 'card-size';
+        sz.textContent = b.h > 1 ? `${b.w}×${b.d}×${b.h}` : `${b.w}×${b.d}`;
+        imgBox.appendChild(sz);
 
         if (b.cost > 0) {
           const pr = document.createElement('div');
-          pr.className = 'card-price';
-          pr.textContent = `$${b.cost}`;
+          pr.className = 'card-price' + (b.cur==='M'?' medal':'');
+          pr.textContent = b.cur==='M' ? `${b.cost}M` : `$${b.cost.toLocaleString()}`;
           imgBox.appendChild(pr);
         }
 
@@ -771,11 +832,7 @@
 
         card.appendChild(imgBox);
         card.appendChild(nm);
-        card.onclick = () => {
-          selType = code;
-          setTool('add');
-          renderCatalog();
-        };
+        card.onclick = () => { selType = code; setTool('add'); renderCatalog(); };
         grid.appendChild(card);
       }
       wrap.appendChild(grid);
@@ -783,7 +840,7 @@
     }
   }
 
-  // Canvas viewport
+  // Rendering helpers
   function resize() {
     const dpr = window.devicePixelRatio || 1;
     const r = $('stage').getBoundingClientRect();
@@ -800,26 +857,155 @@
     const r = $('stage').getBoundingClientRect();
     return [Math.floor((sx-r.width/2)/cam.tile + cam.cx), Math.floor(cam.cy - (sy-r.height/2)/cam.tile)];
   }
+  function drawArrow(x, y, size, dir, color) {
+    ctx.save(); ctx.translate(x,y);
+    ctx.rotate({N:0,E:Math.PI/2,S:Math.PI,W:-Math.PI/2}[dir]);
+    ctx.beginPath();
+    ctx.moveTo(0,-size*0.58); ctx.lineTo(size*0.46,size*0.26); ctx.lineTo(0,size*0.02); ctx.lineTo(-size*0.46,size*0.26); ctx.closePath();
+    ctx.fillStyle = color; ctx.fill();
+    ctx.restore();
+  }
+
+  function drawPlacementAtLayer(p, z, alpha=1, offsetX=0, offsetY=0) {
+    const b = BLOCKS[p.type];
+    const dz = z - p.z;
+    if (dz < 0 || dz >= b.h) return;
+    const s = cam.tile;
+    const box = getLayerBox(p, dz);
+    const [px, py] = worldToScreen(box.x0 + offsetX, box.y0 + box.rd + offsetY);
+    const bw = box.rw * s, bh = box.rd * s;
+    const cx = px + bw/2, cy = py + bh/2;
+    const col = CAT_COLOR[b.cat] || '#e8c229';
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+
+    // Wall (kept simple)
+    if (p.type === 'W') {
+      const pad = Math.max(1, s*0.04);
+      ctx.fillStyle = '#7e8997';
+      ctx.fillRect(px+pad, py+pad, bw-pad*2, bh-pad*2);
+      ctx.strokeStyle = '#aeb7c4';
+      ctx.lineWidth = Math.max(1, s*0.05);
+      ctx.strokeRect(px+pad+bw*0.1, py+pad+bh*0.1, bw*0.8-pad*2, bh*0.8-pad*2);
+      ctx.restore(); return;
+    }
+
+    // Fixed top-down sprite assets (Transport 1x1 + DoubleSeller)
+    if (b.top) {
+      const entry = loadImg(`assets/topdown/${b.top}`);
+      if (entry.ok) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        if (b.directional) ctx.rotate({N:0,E:Math.PI/2,S:Math.PI,W:-Math.PI/2}[p.dir]);
+        // Slight visual fade on non-exit floor of elevators so EU/ED feel 3D
+        if ((p.type === 'EU' && dz === 0) || (p.type === 'ED' && dz === 1)) {
+          ctx.globalAlpha = alpha * 0.85;
+        }
+        ctx.drawImage(entry.img, -s/2, -s/2, s, s);
+        ctx.restore();
+        ctx.restore(); return;
+      }
+    }
+
+    // Machine / Seller: crisp category-colored outline box + transparent Miraheze PNG inside
+    const pad = Math.max(1, s*0.03);
+    ctx.fillStyle = b.isPad ? '#1d222b' : 'rgba(28,32,40,0.84)';
+    ctx.fillRect(px+pad, py+pad, bw-pad*2, bh-pad*2);
+
+    // Subtle internal tile lines on multi-tile boxes when placing/building
+    if (tool === 'add' && (box.rw > 1 || box.rd > 1)) {
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.lineWidth = 1;
+      for (let i=1; i<box.rw; i++) {
+        ctx.beginPath(); ctx.moveTo(px+i*s, py+pad); ctx.lineTo(px+i*s, py+bh-pad); ctx.stroke();
+      }
+      for (let j=1; j<box.rd; j++) {
+        ctx.beginPath(); ctx.moveTo(px+pad, py+j*s); ctx.lineTo(px+bw-pad, py+j*s); ctx.stroke();
+      }
+    }
+
+    // Transparent Miraheze render centered cleanly inside outline
+    let drewImg = false;
+    if (b.img) {
+      const entry = loadImg(`assets/blocks/${b.img}`);
+      if (entry.ok) {
+        const inner = Math.min(bw, bh) * 0.86;
+        const aspect = entry.img.naturalWidth / Math.max(1, entry.img.naturalHeight);
+        let dw = inner, dh = inner;
+        if (aspect > 1) dh = inner / aspect;
+        else dw = inner * aspect;
+        ctx.drawImage(entry.img, cx - dw/2, cy - dh/2, dw, dh);
+        drewImg = true;
+      }
+    }
+
+    if (!drewImg) {
+      ctx.fillStyle = col;
+      const fs = Math.max(8, Math.min(bw, bh) * 0.24);
+      ctx.font = `800 ${fs}px system-ui,sans-serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(p.type, cx, cy);
+    }
+
+    // Category-colored outer border (dashed on upper stepped layers for clarity)
+    ctx.strokeStyle = col;
+    ctx.lineWidth = Math.max(1.8, Math.min(3.5, s*0.075));
+    if (dz > 0) ctx.setLineDash([Math.max(4, s*0.16), Math.max(2, s*0.08)]);
+    ctx.strokeRect(px+pad, py+pad, bw-pad*2, bh-pad*2);
+    ctx.setLineDash([]);
+
+    // Small facing dot/chevron on directional machines' forward edge
+    if (b.directional && !b.isPad && dz === 0) {
+      const [dx,dy] = DVEC[p.dir];
+      const ax = cx + dx * (bw/2 - pad - s*0.14);
+      const ay = cy - dy * (bh/2 - pad - s*0.14);
+      drawArrow(ax, ay, Math.min(s*0.32, Math.min(bw,bh)*0.22), p.dir, '#ffd426');
+    }
+
+    ctx.restore();
+  }
 
   function draw() {
     const r = $('stage').getBoundingClientRect();
-    ctx.clearRect(0,0,r.width,r.height);
+    ctx.clearRect(0, 0, r.width, r.height);
     const s = cam.tile;
     const activeMap = stepMode ? simMap : cellMap;
-    const [gx0, gyTop] = worldToScreen(1, GRID+1);
-    const [gx1, gyBot] = worldToScreen(GRID+1, 1);
+    const [gx0, gyTop] = worldToScreen(1, GRID + 1);
+    const [gx1, gyBot] = worldToScreen(GRID + 1, 1);
     const pw = gx1 - gx0, ph = gyBot - gyTop;
 
-    // Outer ground
+    // Outer ground dirt rim
     ctx.fillStyle = '#382a23';
-    ctx.fillRect(gx0 - s*0.6, gyTop - s*0.6, pw + s*1.2, ph + s*2.0);
+    ctx.fillRect(gx0 - s*0.6, gyTop - s*0.6, pw + s*1.2, ph + s*1.8);
 
-    // Checkerboard
-    for (let x=1; x<=GRID; x++) for (let y=1; y<=GRID; y++) {
-      const [px,py] = worldToScreen(x, y+1);
-      if (px>r.width || py>r.height || px+s<0 || py+s<0) continue;
-      ctx.fillStyle = ((x+y)%2===0) ? '#b9c1ca' : '#c6d8c8';
-      ctx.fillRect(px, py, s+0.5, s+0.5);
+    // Seamless floor texture inside (1..30, 1..30)
+    if (floorPatternImg.ok) {
+      ctx.save();
+      ctx.beginPath(); ctx.rect(gx0, gyTop, pw, ph); ctx.clip();
+      const pat = ctx.createPattern(floorPatternImg.img, 'repeat');
+      if (pat) {
+        const mat = new DOMMatrix().translate(gx0, gyTop).scale(s*2 / floorPatternImg.img.naturalWidth, s*2 / floorPatternImg.img.naturalHeight);
+        pat.setTransform(mat);
+        ctx.fillStyle = pat;
+        ctx.fillRect(gx0, gyTop, pw, ph);
+      }
+      ctx.restore();
+    } else {
+      ctx.fillStyle = '#bcc4cd';
+      ctx.fillRect(gx0, gyTop, pw, ph);
+    }
+
+    // Grid lines ONLY in Add mode (1)
+    if (tool === 'add') {
+      ctx.strokeStyle = 'rgba(40,56,78,0.18)';
+      ctx.lineWidth = 1;
+      for (let i = 1; i < GRID; i++) {
+        const [lx] = worldToScreen(1+i, 1);
+        ctx.beginPath(); ctx.moveTo(lx, gyTop); ctx.lineTo(lx, gyBot); ctx.stroke();
+        const [,ly] = worldToScreen(1, 1+i);
+        ctx.beginPath(); ctx.moveTo(gx0, ly); ctx.lineTo(gx1, ly); ctx.stroke();
+      }
     }
 
     // Blue plot walls
@@ -827,14 +1013,14 @@
     ctx.lineWidth = Math.max(2, s*0.14);
     ctx.strokeRect(gx0, gyTop, pw, ph);
 
-    // Clean external unloader belts (no negative labels below)
+    // External unloader belts (no -9/-8/-7/-6 labels underneath)
     for (const [ux, active] of [[22,false],[23,true],[24,true],[25,true]]) {
       const [px,py] = worldToScreen(ux, 1);
       ctx.fillStyle = active ? '#1e2229' : 'rgba(255,255,255,.08)';
       ctx.fillRect(px+1, py+s*0.12, s-2, s*1.02);
       if (active) {
-        drawArrowOn(ctx, px+s/2, py+s*0.42, s*0.32, 'N', PALETTE.yellow);
-        drawArrowOn(ctx, px+s/2, py+s*0.80, s*0.32, 'N', PALETTE.yellow);
+        drawArrow(px+s/2, py+s*0.42, s*0.32, 'N', '#ffd426');
+        drawArrow(px+s/2, py+s*0.80, s*0.32, 'N', '#ffd426');
       } else {
         ctx.strokeStyle = 'rgba(255,255,255,.28)';
         ctx.setLineDash([4,3]); ctx.lineWidth = 1.2;
@@ -843,9 +1029,9 @@
       }
     }
 
-    // Positive coordinate labels
-    if (showCoords && s>=20) {
-      ctx.fillStyle = '#aeb9c7';
+    // Coordinate labels
+    if (showCoords && s >= 20) {
+      ctx.fillStyle = '#d4dce6';
       ctx.font = `600 ${Math.max(8,Math.min(11,Math.round(s*0.25)))}px system-ui,sans-serif`;
       ctx.textAlign='center'; ctx.textBaseline='middle';
       for (let x=1; x<=GRID; x++) {
@@ -861,46 +1047,53 @@
       }
     }
 
-    // Layers + progressive fog
+    // Layers + WHITE/LIGHT atmospheric fog
     const minZ = Math.max(1, curLayer - fogDepth);
-    for (let z=minZ; z<=curLayer; z++) {
+    const activeList = stepMode
+      ? [...new Set([...simMap.values()].flat().map(v=>v.p))]
+      : placements;
+
+    for (let z = minZ; z <= curLayer; z++) {
       const dist = curLayer - z;
       if (dist > 0) {
-        ctx.fillStyle = 'rgba(22,28,36,0.16)';
+        // Light cool-white fog veil makes lower floors feel brighter & further below
+        ctx.fillStyle = 'rgba(236,242,248,0.22)';
         ctx.fillRect(gx0, gyTop, pw, ph);
       }
-      const alpha = dist===0 ? 1 : Math.max(0.22, 0.72 - dist*0.14);
-      for (const [k, arr] of activeMap.entries()) {
-        if (parseInt(k.split(',')[2],10) !== z) continue;
-        for (const item of arr) {
-          if (movingBlock && item.p.id === movingBlock.id) continue;
-          const [px,py] = worldToScreen(item.p.x, item.p.y+1);
-          if (px>r.width || py>r.height || px+s<0 || py+s<0) continue;
-          drawBlockOn(ctx, px, py, s, item.p, item.part, alpha);
-          if (arr.length>1 && z===curLayer) {
-            ctx.strokeStyle = PALETTE.err; ctx.lineWidth = 2.5;
-            ctx.strokeRect(px+1, py+1, s-2, s-2);
-          }
-        }
+      const alpha = dist === 0 ? 1 : Math.max(0.26, 0.78 - dist * 0.14);
+      for (const p of activeList) {
+        if (selectedIds.has(p.id)) continue;
+        if (z < p.z || z >= p.z + BLOCKS[p.type].h) continue;
+        drawPlacementAtLayer(p, z, alpha);
       }
       if (stepMode) {
         for (const k of simTemps) {
           const [tx,ty,tz] = k.split(',').map(Number);
           if (tz !== z) continue;
           const [px,py] = worldToScreen(tx, ty+1);
-          ctx.save(); ctx.globalAlpha=alpha;
-          ctx.fillStyle='rgba(255,148,54,.28)'; ctx.fillRect(px+2,py+2,s-4,s-4);
-          ctx.strokeStyle='#ff9436'; ctx.setLineDash([5,3]); ctx.lineWidth=2;
+          ctx.save(); ctx.globalAlpha = alpha;
+          ctx.fillStyle = 'rgba(255,148,54,.28)'; ctx.fillRect(px+2,py+2,s-4,s-4);
+          ctx.strokeStyle = '#ff9436'; ctx.setLineDash([5,3]); ctx.lineWidth = 2;
           ctx.strokeRect(px+2,py+2,s-4,s-4);
           ctx.restore();
         }
       }
     }
 
+    // Overlap red highlights on current layer
+    for (const [k, arr] of activeMap.entries()) {
+      if (arr.length <= 1) continue;
+      const [ox,oy,oz] = k.split(',').map(Number);
+      if (oz !== curLayer) continue;
+      const [px,py] = worldToScreen(ox, oy+1);
+      ctx.strokeStyle = '#ff5448'; ctx.lineWidth = 2.5;
+      ctx.strokeRect(px+1, py+1, s-2, s-2);
+    }
+
     // Active step flash
     if (activeFlash && activeFlash.z === curLayer) {
       const [px,py] = worldToScreen(activeFlash.x, activeFlash.y+1);
-      ctx.save(); ctx.lineWidth=3;
+      ctx.save(); ctx.lineWidth = 3;
       if (activeFlash.kind==='place') { ctx.strokeStyle='#35df78'; ctx.strokeRect(px+1,py+1,s-2,s-2); }
       else if (activeFlash.kind==='temp') { ctx.strokeStyle='#ff9436'; ctx.strokeRect(px+1,py+1,s-2,s-2); }
       else if (activeFlash.kind==='rem') {
@@ -911,116 +1104,195 @@
       ctx.restore();
     }
 
-    // Hover / ghost preview
+    // Ghost preview for Add or Move (single or group)
     if (hover && hover[0]>=1 && hover[0]<=GRID && hover[1]>=1 && hover[1]<=GRID) {
-      const [px,py] = worldToScreen(hover[0], hover[1]+1);
-      if (tool==='add') {
-        drawBlockOn(ctx, px, py, s, { type:selType, dir:selDir }, 'base', 0.45);
-        ctx.strokeStyle = 'var(--blue)'; ctx.lineWidth = 2;
-        ctx.strokeStyle = '#399cf5'; ctx.strokeRect(px+1,py+1,s-2,s-2);
-      } else if (tool==='move' && movingBlock) {
-        drawBlockOn(ctx, px, py, s, { type:movingBlock.type, dir:movingBlock.dir }, 'base', 0.65);
-        ctx.strokeStyle = '#399cf5'; ctx.lineWidth = 2; ctx.strokeRect(px+1,py+1,s-2,s-2);
-      } else {
+      if (tool === 'add') {
+        const ghost = { type: selType, dir: selDir, x: hover[0], y: hover[1], z: curLayer };
+        drawPlacementAtLayer(ghost, curLayer, 0.52);
+      } else if (tool === 'move' && selectedIds.size > 0 && moveOrigin) {
+        const dx = hover[0] - moveOrigin[0], dy = hover[1] - moveOrigin[1];
+        for (const id of selectedIds) {
+          const p = placements.find(q => q.id === id);
+          if (!p) continue;
+          const dz = p.z - moveOrigin[2];
+          drawPlacementAtLayer({ ...p, z: curLayer + dz }, curLayer + dz, 0.65, dx, dy);
+        }
+      } else if (!marquee) {
+        const [px,py] = worldToScreen(hover[0], hover[1]+1);
         ctx.strokeStyle = tool==='del' ? '#ff5448' : '#e8c229';
-        ctx.lineWidth = 2; ctx.strokeRect(px+1,py+1,s-2,s-2);
+        ctx.lineWidth = 2; ctx.strokeRect(px+1, py+1, s-2, s-2);
       }
+    }
+
+    // Drag marquee selection box
+    if (marquee) {
+      const x = Math.min(marquee.x0, marquee.x1), y = Math.min(marquee.y0, marquee.y1);
+      const w = Math.abs(marquee.x1 - marquee.x0), h = Math.abs(marquee.y1 - marquee.y0);
+      ctx.save();
+      ctx.fillStyle = tool==='del' ? 'rgba(255,84,72,0.18)' : 'rgba(57,156,245,0.18)';
+      ctx.strokeStyle = tool==='del' ? '#ff5448' : '#399cf5';
+      ctx.lineWidth = 2; ctx.setLineDash([6,3]);
+      ctx.fillRect(x, y, w, h);
+      ctx.strokeRect(x, y, w, h);
+      ctx.restore();
     }
   }
 
-  // Grid interaction
+  function placementsInMarquee(m) {
+    const x0 = Math.min(m.x0, m.x1), x1 = Math.max(m.x0, m.x1);
+    const y0 = Math.min(m.y0, m.y1), y1 = Math.max(m.y0, m.y1);
+    const [gxA, gyA] = screenToGrid(x0, y1);
+    const [gxB, gyB] = screenToGrid(x1, y0);
+    const loX = Math.min(gxA, gxB), hiX = Math.max(gxA, gxB);
+    const loY = Math.min(gyA, gyB), hiY = Math.max(gyA, gyB);
+    const found = new Set();
+    for (const p of placements) {
+      if (curLayer < p.z || curLayer >= p.z + BLOCKS[p.type].h) continue;
+      const box = getLayerBox(p, curLayer - p.z);
+      const overlaps = box.x0 <= hiX && (box.x0 + box.rw - 1) >= loX && box.y0 <= hiY && (box.y0 + box.rd - 1) >= loY;
+      if (overlaps) found.add(p.id);
+    }
+    return found;
+  }
+
   function clickCell(x, y) {
     if (x<1 || x>GRID || y<1 || y>GRID) return;
     if (stepMode) resetSteps();
 
     if (tool === 'add') {
-      const idx = placements.findIndex(p => p.x===x && p.y===y && p.z===curLayer);
-      if (idx !== -1) placements.splice(idx, 1);
+      const b = BLOCKS[selType];
+      // Clear exact same anchor overlap if replacing 1x1
+      if (b.w === 1 && b.d === 1) {
+        const idx = placements.findIndex(p => p.x===x && p.y===y && p.z===curLayer);
+        if (idx !== -1) placements.splice(idx, 1);
+      }
       placements.push({ id: Date.now()+Math.random(), type:selType, dir:selDir, x, y, z:curLayer });
-      toast(`Placed ${BLOCKS[selType].name}${BLOCKS[selType].directional?' facing '+DIR_NAME[selDir]:''} at (${x}, ${y}, L${curLayer})`);
+      toast(`Placed ${b.name}${b.directional?' facing '+DIR_NAME[selDir]:''} at (${x}, ${y}, L${curLayer})`);
     } else if (tool === 'del') {
-      const idx = placements.findIndex(p => p.x===x && p.y===y && p.z===curLayer);
-      if (idx !== -1) {
-        const rem = placements.splice(idx,1)[0];
-        toast(`Deleted ${BLOCKS[rem.type].name} at (${x}, ${y}, L${curLayer})`, 'rem');
+      const hit = cellMap.get(key(x, y, curLayer));
+      if (hit && hit.length) {
+        const target = hit[0].p;
+        placements = placements.filter(p => p.id !== target.id);
+        toast(`Deleted ${BLOCKS[target.type].name}`, 'rem');
       }
     } else if (tool === 'move') {
-      if (!movingBlock) {
-        const hit = cellMap.get(key(x,y,curLayer));
+      if (selectedIds.size === 0) {
+        const hit = cellMap.get(key(x, y, curLayer));
         if (!hit || !hit.length) return;
-        movingBlock = hit[0].p;
-        selDir = movingBlock.dir;
+        const p = hit[0].p;
+        selectedIds.add(p.id);
+        moveOrigin = [p.x, p.y, p.z];
+        selDir = p.dir;
         $('dirLbl').textContent = DIR_SYM[selDir];
-        $('moveName').textContent = BLOCKS[movingBlock.type].name;
-        $('moveBadge').style.display = 'inline-flex';
-        toast(`Picked up ${BLOCKS[movingBlock.type].name} — click destination`, 'info');
+        updateSelBadge();
+        toast(`Selected ${BLOCKS[p.type].name} — click destination`, 'info');
       } else {
-        movingBlock.x = x; movingBlock.y = y; movingBlock.z = curLayer; movingBlock.dir = selDir;
-        toast(`Moved ${BLOCKS[movingBlock.type].name} to (${x}, ${y}, L${curLayer})`, 'info');
-        movingBlock = null;
-        $('moveBadge').style.display = 'none';
+        const dx = x - moveOrigin[0], dy = y - moveOrigin[1], dz = curLayer - moveOrigin[2];
+        let movedCount = 0;
+        for (const p of placements) {
+          if (!selectedIds.has(p.id)) continue;
+          p.x += dx; p.y += dy; p.z = Math.max(1, p.z + dz);
+          movedCount++;
+        }
+        toast(`Moved ${movedCount} block${movedCount>1?'s':''}`, 'info');
+        selectedIds.clear(); moveOrigin = null; updateSelBadge();
       }
     }
-    rebuildIndex();
-    draw();
+    rebuildIndex(); draw();
   }
 
-  let dragging=false, moved=false, lastX=0, lastY=0, pinchDist=0;
-  cv.addEventListener('pointerdown', e => {
-    if (e.button === 2 && movingBlock) { cancelMove(); return; }
-    cv.setPointerCapture(e.pointerId);
-    dragging=true; moved=false; lastX=e.clientX; lastY=e.clientY;
-    cv.classList.add('dragging');
-  });
+  // Pointer handling: right/middle/Space drag pans; left-drag pans in Add, marquee-selects in Delete & Move
+  let pointerDown=false, panMode=false, moved=false, lastX=0, lastY=0, pinchDist=0, activeRect=null;
   cv.addEventListener('contextmenu', e => e.preventDefault());
+  cv.addEventListener('pointerdown', e => {
+    if (e.button === 2 && selectedIds.size > 0 && tool === 'move') { cancelSelection(); return; }
+    cv.setPointerCapture(e.pointerId);
+    activeRect = cv.getBoundingClientRect();
+    pointerDown = true; moved = false; lastX = e.clientX; lastY = e.clientY;
+    panMode = (e.button === 1 || e.button === 2 || spaceDown || e.altKey || tool === 'add');
+    if (panMode) {
+      cv.classList.add('dragging');
+    } else if ((tool === 'del' || (tool === 'move' && selectedIds.size === 0)) && e.button === 0) {
+      marquee = { x0: e.clientX - activeRect.left, y0: e.clientY - activeRect.top, x1: e.clientX - activeRect.left, y1: e.clientY - activeRect.top };
+    }
+  });
   cv.addEventListener('pointermove', e => {
     const rect = cv.getBoundingClientRect();
-    const g = screenToGrid(e.clientX - rect.left, e.clientY - rect.top);
+    const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
+    const g = screenToGrid(sx, sy);
     hover = g;
     if (g[0]>=1 && g[0]<=GRID && g[1]>=1 && g[1]<=GRID) {
       const hit = (stepMode?simMap:cellMap).get(key(g[0],g[1],curLayer));
-      const tag = hit ? ` · ${hit.map(h=>BLOCKS[h.p.type].name).join('/')}` : '';
+      const tag = hit ? ` · ${[...new Set(hit.map(h=>BLOCKS[h.p.type].name))].join('/')}` : '';
       $('coordBadge').innerHTML = `Hover: <strong>(${g[0]}, ${g[1]}, L${curLayer})</strong>${tag}`;
     } else {
       $('coordBadge').innerHTML = `Hover: <strong>—</strong>`;
     }
-    if (dragging) {
+    if (pointerDown) {
       const dx = e.clientX - lastX, dy = e.clientY - lastY;
       if (Math.hypot(dx,dy) > 4) moved = true;
-      cam.cx -= dx / cam.tile;
-      cam.cy += dy / cam.tile;
-      lastX = e.clientX; lastY = e.clientY;
+      if (panMode) {
+        cam.cx -= dx / cam.tile; cam.cy += dy / cam.tile;
+        lastX = e.clientX; lastY = e.clientY;
+      } else if (marquee) {
+        marquee.x1 = sx; marquee.y1 = sy;
+      }
     }
     draw();
   });
   cv.addEventListener('pointerup', e => {
-    if (dragging && !moved && e.button === 0) {
-      const rect = cv.getBoundingClientRect();
-      const [x,y] = screenToGrid(e.clientX - rect.left, e.clientY - rect.top);
-      clickCell(x,y);
+    const rect = cv.getBoundingClientRect();
+    const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
+    if (pointerDown) {
+      if (marquee && moved) {
+        const ids = placementsInMarquee(marquee);
+        marquee = null;
+        if (ids.size > 0) {
+          if (stepMode) resetSteps();
+          if (tool === 'del') {
+            placements = placements.filter(p => !ids.has(p.id));
+            toast(`Deleted ${ids.size} block${ids.size>1?'s':''}`, 'rem');
+            rebuildIndex();
+          } else if (tool === 'move') {
+            selectedIds = ids;
+            const list = placements.filter(p => ids.has(p.id));
+            const minX = Math.min(...list.map(p=>p.x)), minY = Math.min(...list.map(p=>p.y));
+            moveOrigin = [minX, minY, curLayer];
+            updateSelBadge();
+            toast(`Selected ${ids.size} block${ids.size>1?'s':''} — click destination`, 'info');
+          }
+        }
+      } else if (!moved && e.button === 0) {
+        marquee = null;
+        const [x,y] = screenToGrid(sx, sy);
+        clickCell(x,y);
+      } else {
+        marquee = null;
+      }
     }
-    dragging=false; cv.classList.remove('dragging');
+    pointerDown = false; panMode = false; cv.classList.remove('dragging');
+    draw();
   });
   cv.addEventListener('wheel', e => {
     e.preventDefault();
-    cam.tile = Math.max(10, Math.min(86, cam.tile * (e.deltaY<0 ? 1.12 : 0.89)));
+    cam.tile = Math.max(10, Math.min(88, cam.tile * (e.deltaY<0 ? 1.12 : 0.89)));
     draw();
   }, { passive:false });
   cv.addEventListener('touchmove', e => {
     if (e.touches.length === 2) {
       const d = Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY);
-      if (pinchDist) cam.tile = Math.max(10, Math.min(86, cam.tile*(d/pinchDist)));
+      if (pinchDist) cam.tile = Math.max(10, Math.min(88, cam.tile*(d/pinchDist)));
       pinchDist = d; draw();
     }
   }, { passive:true });
-  cv.addEventListener('touchend', () => { pinchDist=0; });
+  cv.addEventListener('touchend', () => { pinchDist = 0; });
 
   function setLayer(z, stop=true) {
     if (stop && stepPlaying) stopPlay();
     curLayer = Math.max(1, Math.min(maxZ, z));
     $('layerSlider').value = curLayer;
     $('layerNum').textContent = curLayer;
-    if (stepScope==='layer') $('scopeLbl').textContent = 'L'+curLayer;
+    if (stepScope === 'layer') $('scopeLbl').textContent = 'L'+curLayer;
     draw();
   }
 
@@ -1030,7 +1302,7 @@
   $('toolMove').onclick = () => setTool('move');
   $('toolRot').onclick = rotateDir;
   $('btnCenter').onclick = () => { cam = { cx:24.5, cy:5.5, tile:42 }; draw(); };
-  $('zoomIn').onclick = () => { cam.tile = Math.min(86, cam.tile*1.2); draw(); };
+  $('zoomIn').onclick = () => { cam.tile = Math.min(88, cam.tile*1.2); draw(); };
   $('zoomOut').onclick = () => { cam.tile = Math.max(10, cam.tile*0.82); draw(); };
   $('btnCoords').onclick = () => { showCoords=!showCoords; draw(); };
   $('layerSlider').oninput = e => setLayer(parseInt(e.target.value,10));
@@ -1045,7 +1317,7 @@
   $('btnScope').onclick = () => { stepScope=stepScope==='all'?'layer':'all'; $('scopeLbl').textContent=stepScope==='all'?'All':'L'+curLayer; resetSteps(); };
 
   $('btnLoad').onclick = () => {
-    resetSteps(); cancelMove(false);
+    resetSteps(); cancelSelection(false);
     const res = parseBP($('bpText').value);
     placements = res.placements; maxZ = res.maxZ;
     $('commentText').value = res.comment;
@@ -1053,10 +1325,7 @@
     toast(`Loaded ${placements.length} blocks`, 'info');
   };
   $('btnSync').onclick = () => { $('bpText').value = serializeBP($('commentText').value); toast('Synced grid to Blueprint tab', 'info'); };
-  $('btnCopy').onclick = () => {
-    navigator.clipboard?.writeText(serializeBP($('commentText').value));
-    toast('Copied exported .bp', 'info');
-  };
+  $('btnCopy').onclick = () => { navigator.clipboard?.writeText(serializeBP($('commentText').value)); toast('Copied exported .bp', 'info'); };
   $('btnDownload').onclick = () => {
     const blob = new Blob([serializeBP($('commentText').value)], { type:'text/plain' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'blueprint.bp'; a.click();
@@ -1065,17 +1334,13 @@
   $('fileIn').onchange = e => {
     const f = e.target.files[0]; if (!f) return;
     const fr = new FileReader();
-    fr.onload = () => {
-      $('bpText').value = fr.result;
-      $('btnLoad').click();
-    };
+    fr.onload = () => { $('bpText').value = fr.result; $('btnLoad').click(); };
     fr.readAsText(f);
   };
   $('btnClear').onclick = () => {
-    resetSteps(); cancelMove(false);
+    resetSteps(); cancelSelection(false);
     placements = []; $('bpText').value = ''; $('commentText').value = '';
-    rebuildIndex(); draw();
-    toast('Cleared plot', 'info');
+    rebuildIndex(); draw(); toast('Cleared plot', 'info');
   };
 
   document.querySelectorAll('.tab').forEach(tab => {
@@ -1089,16 +1354,16 @@
 
   window.addEventListener('keydown', e => {
     if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
+    if (e.key === ' ') { spaceDown = true; e.preventDefault(); }
     if (e.key === '1') setTool('add');
     if (e.key === '2') setTool('del');
     if (e.key === '3') setTool('move');
     if (e.key === 'r' || e.key === 'R') rotateDir();
-    if (e.key === 'Escape') cancelMove();
+    if (e.key === 'Escape') cancelSelection();
     if (e.key === 'ArrowUp') setLayer(curLayer+1);
     if (e.key === 'ArrowDown') setLayer(curLayer-1);
-    if (e.key === ' ') { e.preventDefault(); stepPlaying ? stopPlay() : startPlay(); }
   });
-
+  window.addEventListener('keyup', e => { if (e.key === ' ') spaceDown = false; });
   window.addEventListener('resize', resize);
 
   renderCatalog();
