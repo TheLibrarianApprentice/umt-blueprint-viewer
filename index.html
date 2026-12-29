@@ -351,7 +351,7 @@
 
 // External per-tile port overrides (ports.json)
   let PORTS = {};
-  fetch('ports.json').then(r => r.ok ? r.json() : {}).then(data => {
+  fetch('ports.json?v=' + Date.now()).then(r => r.ok ? r.json() : {}).then(data => {
     PORTS = data || {};
     draw();
   }).catch(() => {});
