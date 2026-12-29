@@ -349,6 +349,20 @@
   }
   floorPatternImg = loadImg('assets/floor.png');
 
+// External per-tile port overrides (ports.json)
+  let PORTS = {};
+  fetch('ports.json').then(r => r.ok ? r.json() : {}).then(data => {
+    PORTS = data || {};
+    draw();
+  }).catch(() => {});
+
+  function rotPort(dx, dy, face, w, d, dir) {
+    if (dir === 'E') return { rx: dy, ry: (w - 1) - dx, rf: ROT_CW[face] };
+    if (dir === 'S') return { rx: (w - 1) - dx, ry: (d - 1) - dy, rf: OPP[face] };
+    if (dir === 'W') return { rx: (d - 1) - dy, ry: dx, rf: ROT_CW[OPP[face]] };
+    return { rx: dx, ry: dy, rf: face };
+  }
+  
   // State (starts completely empty)
   let placements = [];
   let cellMap = new Map();      // "x,y,z" -> [{p, dz}]
@@ -955,14 +969,36 @@
     ctx.strokeRect(px+pad, py+pad, bw-pad*2, bh-pad*2);
     ctx.setLineDash([]);
 
-    // Small facing dot/chevron on directional machines' forward edge
-    if (b.directional && !b.isPad && dz === 0) {
-      const [dx,dy] = DVEC[p.dir];
-      const ax = cx + dx * (bw/2 - pad - s*0.14);
-      const ay = cy - dy * (bh/2 - pad - s*0.14);
-      drawArrow(ax, ay, Math.min(s*0.32, Math.min(bw,bh)*0.22), p.dir, '#ffd426');
+// Tile-snapped input/output port arrows (from ports.json, or snapped fallback)
+    const pDef = PORTS[p.type];
+    if (pDef) {
+      const drawPortList = (list, isIn) => {
+        if (!list) return;
+        for (const [pdx, pdy, pdz, pface] of list) {
+          if (pdz !== dz) continue;
+          const rp = rotPort(pdx, pdy, pface, b.w, b.d, p.dir);
+          const [tx, ty] = worldToScreen(p.x + rp.rx + offsetX, p.y + rp.ry + 1 + offsetY);
+          const [fdx, fdy] = DVEC[rp.rf];
+          drawArrow(
+            tx + s/2 + fdx * s * 0.34,
+            ty + s/2 - fdy * s * 0.34,
+            s * 0.28,
+            isIn ? OPP[rp.rf] : rp.rf,
+            isIn ? '#39c8f0' : '#ffd426'
+          );
+        }
+      };
+      drawPortList(pDef.in, true);
+      drawPortList(pDef.out, false);
+    } else if (b.directional && !b.isPad && dz === 0) {
+      // Fallback: snap to a real tile (never on the seam between two tiles)
+      const [fdx, fdy] = DVEC[p.dir];
+      const rx = p.dir === 'E' ? box.rw - 1 : p.dir === 'W' ? 0 : Math.floor((box.rw - 1) / 2);
+      const ry = p.dir === 'N' ? box.rd - 1 : p.dir === 'S' ? 0 : Math.floor((box.rd - 1) / 2);
+      const [tx, ty] = worldToScreen(box.x0 + rx + offsetX, box.y0 + ry + 1 + offsetY);
+      drawArrow(tx + s/2 + fdx * s * 0.34, ty + s/2 - fdy * s * 0.34, s * 0.28, p.dir, '#ffd426');
     }
-
+    
     ctx.restore();
   }
 
