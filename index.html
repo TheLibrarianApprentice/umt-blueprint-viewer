@@ -381,6 +381,20 @@
   let selectedIds = new Set();  // Set of placement IDs currently picked up for Move
   let moveOrigin = null;        // [anchorX, anchorY, anchorZ]
   let marquee = null;           // {x0,y0,x1,y1} in screen coords
+let lineStart = null, lineEnd = null;
+  function getLineCells(a, b) {
+    const out = [];
+    const x0 = Math.max(1, Math.min(GRID, a[0])), y0 = Math.max(1, Math.min(GRID, a[1]));
+    const x1 = Math.max(1, Math.min(GRID, b[0])), y1 = Math.max(1, Math.min(GRID, b[1]));
+    if (x0 === x1) {
+      const lo = Math.min(y0, y1), hi = Math.max(y0, y1);
+      for (let y = lo; y <= hi; y++) out.push([x0, y]);
+    } else {
+      const lo = Math.min(x0, x1), hi = Math.max(x0, x1);
+      for (let x = lo; x <= hi; x++) out.push([x, y0]);
+    }
+    return out;
+  }  
   let spaceDown = false;
 
   // Step sequencer
@@ -1143,8 +1157,13 @@
     // Ghost preview for Add or Move (single or group)
     if (hover && hover[0]>=1 && hover[0]<=GRID && hover[1]>=1 && hover[1]<=GRID) {
       if (tool === 'add') {
-        const ghost = { type: selType, dir: selDir, x: hover[0], y: hover[1], z: curLayer };
-        drawPlacementAtLayer(ghost, curLayer, 0.52);
+if (lineStart && lineEnd) {
+          for (const [lx, ly] of getLineCells(lineStart, lineEnd)) {
+            drawPlacementAtLayer({ type: selType, dir: selDir, x: lx, y: ly, z: curLayer }, curLayer, 0.55);
+          }
+        } else {
+          drawPlacementAtLayer({ type: selType, dir: selDir, x: hover[0], y: hover[1], z: curLayer }, curLayer, 0.52);
+        }
       } else if (tool === 'move' && selectedIds.size > 0 && moveOrigin) {
         const dx = hover[0] - moveOrigin[0], dy = hover[1] - moveOrigin[1];
         for (const id of selectedIds) {
@@ -1245,9 +1264,13 @@
     cv.setPointerCapture(e.pointerId);
     activeRect = cv.getBoundingClientRect();
     pointerDown = true; moved = false; lastX = e.clientX; lastY = e.clientY;
-    panMode = (e.button === 1 || e.button === 2 || spaceDown || e.altKey || tool === 'add');
+    const isSingle = BLOCKS[selType].w === 1 && BLOCKS[selType].d === 1;
+    panMode = (e.button === 1 || e.button === 2 || spaceDown || e.altKey);
     if (panMode) {
       cv.classList.add('dragging');
+    } else if (tool === 'add' && isSingle && e.button === 0) {
+      const g = screenToGrid(e.clientX - activeRect.left, e.clientY - activeRect.top);
+      if (g[0]>=1 && g[0]<=GRID && g[1]>=1 && g[1]<=GRID) { lineStart = g; lineEnd = g; }
     } else if ((tool === 'del' || (tool === 'move' && selectedIds.size === 0)) && e.button === 0) {
       marquee = { x0: e.clientX - activeRect.left, y0: e.clientY - activeRect.top, x1: e.clientX - activeRect.left, y1: e.clientY - activeRect.top };
     }
@@ -1272,6 +1295,12 @@
         lastX = e.clientX; lastY = e.clientY;
       } else if (marquee) {
         marquee.x1 = sx; marquee.y1 = sy;
+      } else if (lineStart) {
+        if (Math.abs(g[0] - lineStart[0]) >= Math.abs(g[1] - lineStart[1])) {
+          lineEnd = [Math.max(1, Math.min(GRID, g[0])), lineStart[1]];
+        } else {
+          lineEnd = [lineStart[0], Math.max(1, Math.min(GRID, g[1]))];
+        }
       }
     }
     draw();
@@ -1280,7 +1309,18 @@
     const rect = cv.getBoundingClientRect();
     const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
     if (pointerDown) {
-      if (marquee && moved) {
+      if (lineStart && lineEnd) {
+        if (stepMode) resetSteps();
+        const cells = getLineCells(lineStart, lineEnd);
+        for (const [lx, ly] of cells) {
+          const idx = placements.findIndex(p => p.x===lx && p.y===ly && p.z===curLayer && BLOCKS[p.type].w===1 && BLOCKS[p.type].d===1);
+          if (idx !== -1) placements.splice(idx, 1);
+          placements.push({ id: Date.now()+Math.random(), type:selType, dir:selDir, x:lx, y:ly, z:curLayer });
+        }
+        toast(`Placed ${cells.length} ${BLOCKS[selType].name}${cells.length>1?'s':''}`);
+        lineStart = null; lineEnd = null;
+        rebuildIndex();
+      } else if (marquee && moved) {
         const ids = placementsInMarquee(marquee);
         marquee = null;
         if (ids.size > 0) {
