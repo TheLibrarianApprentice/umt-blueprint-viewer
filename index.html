@@ -374,6 +374,7 @@
   let maxZ = 100;
   let curLayer = 1;
   let fogDepth = 3;
+  let unloaderBelts = 3; // 1 to 4, counting right (25) -> left (22)
   let tool = 'add';             // 'add' | 'del' | 'move'
   let activeCat = 'Transport';
   let selType = 'C';
@@ -1082,19 +1083,33 @@ const isExitHalf = (p.type === 'EU' && dz === 1) || (p.type === 'ED' && dz === 0
     ctx.lineWidth = Math.max(2, s*0.14);
     ctx.strokeRect(gx0, gyTop, pw, ph);
 
-    // External unloader belts (no -9/-8/-7/-6 labels underneath)
-    for (const [ux, active] of [[22,false],[23,true],[24,true],[25,true]]) {
-      const [px,py] = worldToScreen(ux, 1);
-      ctx.fillStyle = active ? '#1e2229' : 'rgba(255,255,255,.08)';
-      ctx.fillRect(px+1, py+s*0.12, s-2, s*1.02);
+    // External unloader belts (clickable 1..4 from right x=25 to left x=22)
+    const convTop = loadImg('assets/topdown/Conveyor.png');
+    for (const [ux, slot] of [[25,1],[24,2],[23,3],[22,4]]) {
+      const active = slot <= unloaderBelts;
+      const [px, py] = worldToScreen(ux, 1);
+      const isHover = hover && hover[0] === ux && hover[1] === 0;
       if (active) {
-        drawArrow(px+s/2, py+s*0.42, s*0.32, 'N', '#ffd426');
-        drawArrow(px+s/2, py+s*0.80, s*0.32, 'N', '#ffd426');
+        if (convTop.ok) {
+          ctx.drawImage(convTop.img, px, py + s*0.06, s, s);
+        } else {
+          ctx.fillStyle = '#1e2229';
+          ctx.fillRect(px+1, py+s*0.06, s-2, s);
+          drawArrow(px+s/2, py+s*0.38, s*0.3, 'N', '#ffd426');
+          drawArrow(px+s/2, py+s*0.74, s*0.3, 'N', '#ffd426');
+        }
       } else {
-        ctx.strokeStyle = 'rgba(255,255,255,.28)';
-        ctx.setLineDash([4,3]); ctx.lineWidth = 1.2;
-        ctx.strokeRect(px+2, py+s*0.14, s-4, s*0.98);
+        ctx.fillStyle = isHover ? 'rgba(255,212,38,.12)' : 'rgba(255,255,255,.06)';
+        ctx.fillRect(px+2, py+s*0.08, s-4, s*0.96);
+        ctx.strokeStyle = isHover ? '#ffd426' : 'rgba(255,255,255,.3)';
+        ctx.setLineDash([4,3]); ctx.lineWidth = 1.4;
+        ctx.strokeRect(px+2, py+s*0.08, s-4, s*0.96);
         ctx.setLineDash([]);
+      }
+      if (isHover) {
+        ctx.strokeStyle = '#ffd426';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(px+1, py+s*0.06, s-2, s);
       }
     }
 
@@ -1230,6 +1245,12 @@ if (lineStart && lineEnd) {
   }
 
   function clickCell(x, y) {
+    if (y === 0 && x >= 22 && x <= 25) {
+      unloaderBelts = 26 - x; // 25->1, 24->2, 23->3, 22->4
+      toast(`Output belts: ${unloaderBelts}`, 'info');
+      draw();
+      return;
+    }
     if (x<1 || x>GRID || y<1 || y>GRID) return;
     if (stepMode) resetSteps();
 
