@@ -995,7 +995,7 @@ const isExitHalf = (p.type === 'EU' && dz === 1) || (p.type === 'ED' && dz === 0
 
 // Tile-snapped input/output port arrows (from ports.json, or snapped fallback)
     const pDef = PORTS[p.type];
-    if (pDef) {
+    if (pDef && !b.top) {
       const drawPortList = (list, isIn) => {
         if (!list) return;
         for (const [pdx, pdy, pdz, pface, ptag] of list) {
@@ -1019,7 +1019,7 @@ const isExitHalf = (p.type === 'EU' && dz === 1) || (p.type === 'ED' && dz === 0
       };
       drawPortList(pDef.in, true);
       drawPortList(pDef.out, false);
-    } else if (b.directional && !b.isPad && dz === 0) {
+    } else if (!b.top && b.directional && !b.isPad && dz === 0) {
       // Fallback: snap to a real tile (never on the seam between two tiles)
       const [fdx, fdy] = DVEC[p.dir];
       const rx = p.dir === 'E' ? box.rw - 1 : p.dir === 'W' ? 0 : Math.floor((box.rw - 1) / 2);
