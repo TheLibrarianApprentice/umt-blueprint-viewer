@@ -926,11 +926,21 @@ let lineStart = null, lineEnd = null;
         ctx.save();
         ctx.translate(cx, cy);
         if (b.directional) ctx.rotate({N:0,E:Math.PI/2,S:Math.PI,W:-Math.PI/2}[p.dir]);
-        // Slight visual fade on non-exit floor of elevators so EU/ED feel 3D
-        if ((p.type === 'EU' && dz === 0) || (p.type === 'ED' && dz === 1)) {
-          ctx.globalAlpha = alpha * 0.85;
+const isExitHalf = (p.type === 'EU' && dz === 1) || (p.type === 'ED' && dz === 0);
+        if (p.type === 'EU' || p.type === 'ED') {
+          const glowCol = p.type === 'EU' ? '#39c8f0' : '#ff7847';
+          if (!isExitHalf) ctx.globalAlpha = alpha * 0.65;
+          ctx.drawImage(entry.img, -s/2, -s/2, s, s);
+          ctx.save();
+          ctx.strokeStyle = glowCol;
+          ctx.lineWidth = isExitHalf ? 2.5 : 1.5;
+          if (isExitHalf) { ctx.shadowColor = glowCol; ctx.shadowBlur = 8; }
+          else ctx.setLineDash([4, 3]);
+          ctx.strokeRect(-s/2 + 2, -s/2 + 2, s - 4, s - 4);
+          ctx.restore();
+        } else {
+          ctx.drawImage(entry.img, -s/2, -s/2, s, s);
         }
-        ctx.drawImage(entry.img, -s/2, -s/2, s, s);
         ctx.restore();
         ctx.restore(); return;
       }
