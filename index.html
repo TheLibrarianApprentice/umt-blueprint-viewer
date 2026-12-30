@@ -1062,6 +1062,7 @@ const isExitHalf = (p.type === 'EU' && dz === 1) || (p.type === 'ED' && dz === 0
   }
 
   function draw() {
+    clampCam();
     const r = $('stage').getBoundingClientRect();
     ctx.clearRect(0, 0, r.width, r.height);
     const s = cam.tile;
