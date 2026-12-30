@@ -51,7 +51,11 @@
   "LSR":  { "size": "3x5x1", "in": [[2,0,0,"S"],[1,0,0,"S"],[0,2,0,"W"]], "out": [[1,4,0,"N"]], "note": "Laser Maker. When horizontal (E, 5x3): 2 inputs on left side (bottom & middle rows) + 1 input on top-middle; output on right-middle." },
   "PCA":  { "size": "5x5x3", "in": [[0,2,0,"W"],[4,2,0,"E"],[2,0,0,"S"]], "out": [[2,4,0,"N"]], "note": "Power Core Assembler (5x5x3, stepped 3x3 center on Layer 3). All ports on Layer 1: 3 middle-face inputs (W, E, S), 1 top-middle output (N)." },
 
-  "PRO":  { "size": "1x1x1", "in": [[0,0,0,"S"]], "out": [[0,0,0,"N"]], "note": "Prospector. Standard 1x1 straight-through (gem variants share shape)." },
+  "TPZ":  { "size": "1x1x1", "in": [[0,0,0,"S"]], "out": [[0,0,0,"N"]], "note": "Topaz Prospector ($2,000). 5% chance to turn passing Stone into Topaz. Stone can only pass each prospector once." },
+  "EMR":  { "size": "1x1x1", "in": [[0,0,0,"S"]], "out": [[0,0,0,"N"]], "note": "Emerald Prospector ($5,000). 5% chance to turn passing Stone into Emerald. Stone can only pass each prospector once." },
+  "SAP":  { "size": "1x1x1", "in": [[0,0,0,"S"]], "out": [[0,0,0,"N"]], "note": "Sapphire Prospector ($8,000). 5% chance to turn passing Stone into Sapphire. Stone can only pass each prospector once." },
+  "RBY":  { "size": "1x1x1", "in": [[0,0,0,"S"]], "out": [[0,0,0,"N"]], "note": "Ruby Prospector ($15,000). 5% chance to turn passing Stone into Ruby. Stone can only pass each prospector once." },
+  "DMD":  { "size": "1x1x1", "in": [[0,0,0,"S"]], "out": [[0,0,0,"N"]], "note": "Diamond Prospector ($30,000). 5% chance to turn passing Stone into Diamond. Stone can only pass each prospector once." },
   "RNG":  { "size": "3x2x1", "in": [[0,0,0,"S"],[2,0,0,"S"]], "out": [[1,1,0,"N"]], "note": "Ring Maker. Horizontal bias. Same tiles as Optics Machine, but both inputs face Bottom (S); output on top-middle." },
   "GMC":  { "size": "1x1x1", "in": [[0,0,0,"S"]], "out": [[0,0,0,"N"]], "note": "Gem Cutter. Standard 1x1 straight-through." },
   "PGC":  { "size": "4x3x1", "out": [[3,1,0,"E"]], "note": "Prismatic Gem Crucible. Output on middle of the 3-tile short side." },
