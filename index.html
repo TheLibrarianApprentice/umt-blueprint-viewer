@@ -998,17 +998,22 @@ const isExitHalf = (p.type === 'EU' && dz === 1) || (p.type === 'ED' && dz === 0
     if (pDef) {
       const drawPortList = (list, isIn) => {
         if (!list) return;
-        for (const [pdx, pdy, pdz, pface] of list) {
+        for (const [pdx, pdy, pdz, pface, ptag] of list) {
           if (pdz !== dz) continue;
           const rp = rotPort(pdx, pdy, pface, b.w, b.d, p.dir);
           const [tx, ty] = worldToScreen(p.x + rp.rx + offsetX, p.y + rp.ry + 1 + offsetY);
           const [fdx, fdy] = DVEC[rp.rf];
+          const pCol = isIn ? '#39c8f0'
+            : ptag === 'filter' ? '#35df78'
+            : ptag === 'overflow' ? '#e84c22'
+            : (typeof ptag === 'string' && ptag.startsWith('#')) ? ptag
+            : '#ffd426';
           drawArrow(
             tx + s/2 + fdx * s * 0.34,
             ty + s/2 - fdy * s * 0.34,
             s * 0.28,
             isIn ? OPP[rp.rf] : rp.rf,
-            isIn ? '#39c8f0' : '#ffd426'
+            pCol
           );
         }
       };
