@@ -27,7 +27,7 @@
   "CSM":  { "size": "3x3x1", "in": [[0,1,0,"W"],[2,1,0,"E"],[1,0,0,"S"]], "out": [[1,2,0,"N"]], "note": "Casing Machine. 3 middle-face inputs (left, right, bottom) and 1 middle-face output (top)." },
   "TMF":  { "size": "1x1x1", "in": [[0,0,0,"S"]], "out": [[0,0,0,"N"]], "note": "Tempering Forge. Standard 1x1 straight-through." },
   "AFN":  { "size": "3x2x1", "in": [[2,0,0,"E"],[2,1,0,"E"]], "out": [[0,0,0,"S"]], "note": "Alloy Furnace. When vertical (E, 2x3): output at upper-left on left face; 2 inputs on bottom face (left & right)." },
-  "ENF":  { "size": "3x3x1", "in": [[1,0,0,"S"],[2,0,0,"S"]], "out": [[0,1,0,"W"]], "note": "Engine Factory. 2 bottom-side inputs (middle & right columns); 1 output on left-face middle." },
+  "ENF":  { "size": "3x3x1", "in": [[1,0,0,"S"],[2,0,0,"S"],[0,1,0,"W"]], "out": [[1,2,0,"N"]], "note": "Engine Factory ($1,000,000). In: 1 Mechanical Parts + 1 Metal Pipe + 1 Metal Casing -> Out: Engine (combined value +150%, x2.5). 3 inputs (bottom middle, bottom right, left middle); output top middle." },
 
   "CRU":  { "size": "1x1x1", "in": [[0,0,0,"S"]], "out": [[0,0,0,"N"]], "note": "Crusher. Standard 1x1 straight-through." },
   "BRM":  { "size": "1x2x1", "in": [[0,0,0,"E"]], "out": [[0,0,0,"W"]], "note": "Brick Mold. When horizontal (E), vertical passthrough (S->N) on the left tile." },
