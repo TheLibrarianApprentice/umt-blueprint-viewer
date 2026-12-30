@@ -534,10 +534,10 @@ let lineStart = null, lineEnd = null;
         continue;
       }
       if (/^name:/i.test(line)) { inComment = false; continue; }
-      if (/^size:/i.test(line)) {
+      if (/^belts:/i.test(line)) {
         inComment = false;
-        const parts = line.split(/\s+/);
-        if (parts[3]) parsedMaxZ = Math.max(1, parseInt(parts[3],10) || 100);
+        const n = parseInt(line.split(':')[1], 10);
+        if (!Number.isNaN(n)) unloaderBelts = Math.max(0, Math.min(4, n));
         continue;
       }
       if (/^comment:/i.test(line)) {
@@ -577,7 +577,7 @@ let lineStart = null, lineEnd = null;
       if (!byZ.has(p.z)) byZ.set(p.z, []);
       byZ.get(p.z).push(p);
     }
-    const out = [`name: UMT Blueprint`, `size: ${GRID} ${GRID} ${maxZ}`];
+    const out = [`name: UMT Blueprint`, `size: ${GRID} ${GRID} ${maxZ}`, `belts: ${unloaderBelts}`];
     if (comment.trim()) out.push(`comment: ${comment.trim()}`);
     out.push('');
     for (const z of [...byZ.keys()].sort((a,b)=>a-b)) {
@@ -1083,31 +1083,25 @@ const isExitHalf = (p.type === 'EU' && dz === 1) || (p.type === 'ED' && dz === 0
     ctx.lineWidth = Math.max(2, s*0.14);
     ctx.strokeRect(gx0, gyTop, pw, ph);
 
-    // External unloader belts (clickable 1..4 from right x=25 to left x=22)
+    // External unloader belts: open = Conveyor, closed = Gate Belt Closed (0..4, right x=25 to left x=22)
     const convTop = loadImg('assets/topdown/Conveyor.png');
+    const gateTop = loadImg('assets/topdown/GateBelt_Closed.png');
     for (const [ux, slot] of [[25,1],[24,2],[23,3],[22,4]]) {
       const active = slot <= unloaderBelts;
       const [px, py] = worldToScreen(ux, 1);
       const isHover = hover && hover[0] === ux && hover[1] === 0;
-      if (active) {
-        if (convTop.ok) {
-          ctx.drawImage(convTop.img, px, py + s*0.06, s, s);
-        } else {
-          ctx.fillStyle = '#1e2229';
-          ctx.fillRect(px+1, py+s*0.06, s-2, s);
-          drawArrow(px+s/2, py+s*0.38, s*0.3, 'N', '#ffd426');
-          drawArrow(px+s/2, py+s*0.74, s*0.3, 'N', '#ffd426');
-        }
+      const spr = active ? convTop : gateTop;
+      if (spr.ok) {
+        if (!active) ctx.globalAlpha = 0.72;
+        ctx.drawImage(spr.img, px, py + s*0.06, s, s);
+        ctx.globalAlpha = 1;
       } else {
-        ctx.fillStyle = isHover ? 'rgba(255,212,38,.12)' : 'rgba(255,255,255,.06)';
-        ctx.fillRect(px+2, py+s*0.08, s-4, s*0.96);
-        ctx.strokeStyle = isHover ? '#ffd426' : 'rgba(255,255,255,.3)';
-        ctx.setLineDash([4,3]); ctx.lineWidth = 1.4;
-        ctx.strokeRect(px+2, py+s*0.08, s-4, s*0.96);
-        ctx.setLineDash([]);
+        ctx.fillStyle = active ? '#1e2229' : '#2a3240';
+        ctx.fillRect(px+1, py+s*0.06, s-2, s);
+        drawArrow(px+s/2, py+s*0.52, s*0.3, 'N', active ? '#ffd426' : '#8d9bb0');
       }
       if (isHover) {
-        ctx.strokeStyle = '#ffd426';
+        ctx.strokeStyle = active ? '#ffd426' : '#b9c9d6';
         ctx.lineWidth = 2;
         ctx.strokeRect(px+1, py+s*0.06, s-2, s);
       }
@@ -1244,10 +1238,10 @@ if (lineStart && lineEnd) {
     return found;
   }
 
-  function clickCell(x, y) {
-    if (y === 0 && x >= 22 && x <= 25) {
-      unloaderBelts = 26 - x; // 25->1, 24->2, 23->3, 22->4
-      toast(`Output belts: ${unloaderBelts}`, 'info');
+  if (y === 0 && x >= 22 && x <= 25) {
+      const slot = 26 - x; // 25->1, 24->2, 23->3, 22->4
+      unloaderBelts = (slot === 1 && unloaderBelts === 1) ? 0 : slot;
+      toast(unloaderBelts === 0 ? 'Output belts: 0 (all gated)' : `Output belts: ${unloaderBelts}`, 'info');
       draw();
       return;
     }
