@@ -890,16 +890,22 @@ let lineStart = null, lineEnd = null;
     const r = $('stage').getBoundingClientRect();
     return [Math.floor((sx-r.width/2)/cam.tile + cam.cx), Math.floor(cam.cy - (sy-r.height/2)/cam.tile)];
   }
-  function drawArrow(x, y, size, dir, color) {
+  function drawArrow(x, y, size, dir, color, outline=false) {
     ctx.save(); ctx.translate(x,y);
     ctx.rotate({N:0,E:Math.PI/2,S:Math.PI,W:-Math.PI/2}[dir]);
     ctx.beginPath();
     ctx.moveTo(0,-size*0.58); ctx.lineTo(size*0.46,size*0.26); ctx.lineTo(0,size*0.02); ctx.lineTo(-size*0.46,size*0.26); ctx.closePath();
-    ctx.fillStyle = color; ctx.fill();
+    if (outline) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = Math.max(1.4, size * 0.15);
+      ctx.stroke();
+    } else {
+      ctx.fillStyle = color; ctx.fill();
+    }
     ctx.restore();
   }
 
-  function drawPlacementAtLayer(p, z, alpha=1, offsetX=0, offsetY=0) {
+  function drawPlacementAtLayer(p, z, alpha=1, offsetX=0, offsetY=0, isGhost=false) {
     const b = BLOCKS[p.type];
     const dz = z - p.z;
     if (dz < 0 || dz >= b.h) return;
@@ -1004,7 +1010,10 @@ const isExitHalf = (p.type === 'EU' && dz === 1) || (p.type === 'ED' && dz === 0
       const drawPortList = (list, isIn) => {
         if (!list) return;
         for (const [pdx, pdy, pdz, pface, ptag] of list) {
-          if (pdz !== dz) continue;
+          const sameLayer = (pdz === dz);
+          // Placed machines: show same-layer in/out + off-layer OUTPUT as outline
+          // Ghost preview (Add mode): show ALL in & out across layers (off-layer = outline)
+          if (!sameLayer && !isGhost && isIn) continue;
           const rp = rotPort(pdx, pdy, pface, b.w, b.d, p.dir);
           const [tx, ty] = worldToScreen(p.x + rp.rx + offsetX, p.y + rp.ry + 1 + offsetY);
           const [fdx, fdy] = DVEC[rp.rf];
@@ -1018,7 +1027,8 @@ const isExitHalf = (p.type === 'EU' && dz === 1) || (p.type === 'ED' && dz === 0
             ty + s/2 - fdy * s * 0.34,
             s * 0.28,
             isIn ? OPP[rp.rf] : rp.rf,
-            pCol
+            pCol,
+            !sameLayer
           );
         }
       };
