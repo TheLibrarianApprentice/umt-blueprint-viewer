@@ -410,6 +410,21 @@ let lineStart = null, lineEnd = null;
   const cv = document.getElementById('cv');
   const ctx = cv.getContext('2d');
   let cam = { cx: 24.5, cy: 5.5, tile: 42 };
+  function clampCam() {
+    const r = $('stage').getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const pad = 2.5; // brown border margin (tiles)
+    const minTile = Math.max(8, Math.min(r.width / (GRID + pad * 2), r.height / (GRID + pad * 2)));
+    cam.tile = Math.max(minTile, Math.min(88, cam.tile));
+    const halfW = r.width / (2 * cam.tile);
+    const halfH = r.height / (2 * cam.tile);
+    const minX = 1 - pad, maxX = GRID + 1 + pad;
+    const minY = -1.5, maxY = GRID + 1 + pad;
+    if (halfW * 2 >= (maxX - minX)) cam.cx = (minX + maxX) / 2;
+    else cam.cx = Math.max(minX + halfW, Math.min(maxX - halfW, cam.cx));
+    if (halfH * 2 >= (maxY - minY)) cam.cy = (minY + maxY) / 2;
+    else cam.cy = Math.max(minY + halfH, Math.min(maxY - halfH, cam.cy));
+  }
 
   const $ = id => document.getElementById(id);
   const key = (x,y,z) => `${x},${y},${z}`;
