@@ -1238,7 +1238,7 @@ if (lineStart && lineEnd) {
     return found;
   }
 
-  if (y === 0 && x >= 22 && x <= 25) {
+  function clickCell(x, y) {     if (y === 0 && x >= 22 && x <= 25) {
       const slot = 26 - x; // 25->1, 24->2, 23->3, 22->4
       unloaderBelts = (slot === 1 && unloaderBelts === 1) ? 0 : slot;
       toast(unloaderBelts === 0 ? 'Output belts: 0 (all gated)' : `Output belts: ${unloaderBelts}`, 'info');
